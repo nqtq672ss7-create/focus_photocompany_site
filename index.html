@@ -60,7 +60,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261201_positioning">
+  <link rel="stylesheet" href="style.css?v=20261201_hero_v1">
 
   <!-- SCHEMA.ORG JSON-LD (Search Engine Rich Snippets) -->
   <script type="application/ld+json">
@@ -278,14 +278,20 @@
         </h1>
       </div>
       <p class="hero__tagline">
-        <span data-i18n="tagline1">СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ ВАШЕГО БИЗНЕСА.</span>
+        <span data-i18n="tagline1">СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ</span><br>
+        <span class="hero__tagline-accent" data-i18n="tagline2">ВАШЕГО БИЗНЕСА.</span>
       </p>
+      <div class="hero__divider" aria-hidden="true"></div>
       <p class="hero__subline" data-i18n="heroSubline">
         Профессиональная фото- и видеосъёмка для отелей, курортов и коммерческих пространств.
       </p>
-      <p class="hero__desc" data-i18n="heroDesc">
-        От интерьерной фотографии и архитектуры до гостевого фотосервиса, видеопродакшна и съёмки мероприятий.
-      </p>
+      <div class="hero__strip" aria-label="Ключевые направления">
+        <span data-i18n="heroDir1">Интерьерная фотография</span>
+        <span data-i18n="heroDir2">Архитектура</span>
+        <span data-i18n="heroDir3">Гостевой фотосервис</span>
+        <span data-i18n="heroDir4">Видеопродакшн</span>
+        <span data-i18n="heroDir5">Мероприятия</span>
+      </div>
       <div class="hero__actions">
         <a href="#contacts" class="contact-button">
           <span class="contact-button__dot"></span>
@@ -1340,9 +1346,14 @@
         projects: 'ПРОЕКТЫ',
         projectsNav: 'Проекты',
         contacts: 'КОНТАКТЫ',
-        tagline1: 'СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ ВАШЕГО БИЗНЕСА.',
+        tagline1: 'СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ',
+        tagline2: 'ВАШЕГО БИЗНЕСА.',
         heroSubline: 'Профессиональная фото- и видеосъёмка для отелей, курортов и коммерческих пространств.',
-        heroDesc: 'От интерьерной фотографии и архитектуры до гостевого фотосервиса, видеопродакшна и съёмки мероприятий.',
+        heroDir1: 'Интерьерная фотография',
+        heroDir2: 'Архитектура',
+        heroDir3: 'Гостевой фотосервис',
+        heroDir4: 'Видеопродакшн',
+        heroDir5: 'Мероприятия',
         heroDiscuss: 'ОБСУДИТЬ ПРОЕКТ',
         aboutEyebrow: 'О КОМПАНИИ',
         aboutTitle1Word: 'ФОКУС',
@@ -1616,9 +1627,14 @@
         projects: 'PROJECTS',
         projectsNav: 'Projects',
         contacts: 'CONTACTS',
-        tagline1: 'CRAFTING THE VISUAL IDENTITY OF YOUR BUSINESS.',
+        tagline1: 'CRAFTING THE VISUAL IDENTITY',
+        tagline2: 'OF YOUR BUSINESS.',
         heroSubline: 'Professional photography and video production for hotels, resorts, and commercial spaces.',
-        heroDesc: 'From interior & architectural photography to guest photo services, video production, and event coverage.',
+        heroDir1: 'Interior photography',
+        heroDir2: 'Architecture',
+        heroDir3: 'Guest photo service',
+        heroDir4: 'Video production',
+        heroDir5: 'Events',
         heroDiscuss: 'DISCUSS PROJECT',
         discuss: 'DISCUSS',
         worksCta: 'OUR WORKS',

@@ -192,7 +192,8 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertIn('+7 (929) 850-85-03', html)
         
         # Professional B2B positioning in Hero & About sections
-        self.assertIn('создаём визуальный образ вашего бизнеса', html.lower())
+        self.assertIn('создаём визуальный образ', html.lower())
+        self.assertIn('вашего бизнеса.', html.lower())
         self.assertIn('продакшн-компания', html.lower())
         self.assertNotIn('молодая', html.lower())
         self.assertNotIn('российская фотокомпания из анапы', html.lower())
