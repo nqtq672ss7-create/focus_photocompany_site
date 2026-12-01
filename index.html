@@ -60,7 +60,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261124_rev_light">
+  <link rel="stylesheet" href="style.css?v=20261201_positioning">
 
   <!-- SCHEMA.ORG JSON-LD (Search Engine Rich Snippets) -->
   <script type="application/ld+json">
@@ -278,16 +278,21 @@
         </h1>
       </div>
       <p class="hero__tagline">
-        <span data-i18n="tagline1">ВЫДЕЛЯЕМ ГЛАВНОЕ.</span><br>
-        <span data-i18n="tagline2">СОЗДАЁМ ТО, ЧТО ХОЧЕТСЯ РАССМАТРИВАТЬ.</span>
+        <span data-i18n="tagline1">СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ ВАШЕГО БИЗНЕСА.</span>
+      </p>
+      <p class="hero__subline" data-i18n="heroSubline">
+        Профессиональная фото- и видеосъёмка для отелей, курортов и коммерческих пространств.
+      </p>
+      <p class="hero__desc" data-i18n="heroDesc">
+        От интерьерной фотографии и архитектуры до гостевого фотосервиса, видеопродакшна и съёмки мероприятий.
       </p>
       <div class="hero__actions">
         <a href="#contacts" class="contact-button">
           <span class="contact-button__dot"></span>
-          <span data-i18n="discuss">ОБСУДИТЬ СЪЁМКУ</span>
+          <span data-i18n="heroDiscuss">ОБСУДИТЬ ПРОЕКТ</span>
         </a>
         <a href="#works" class="works-button">
-          <span data-i18n="worksCta">СМОТРЕТЬ РАБОТЫ</span>
+          <span data-i18n="worksCta">НАШИ РАБОТЫ</span>
           <span class="works-button__arrow" aria-hidden="true">→</span>
           <span class="btn-underline" aria-hidden="true"></span>
         </a>
@@ -300,36 +305,40 @@
     <div class="ac-grid">
       
       <div class="ac-copy">
-        <h2 class="ac-title" id="about-title" aria-label="Экспертная компания. Большая команда.">
+        <h2 class="ac-title" id="about-title" aria-label="ФОКУС - визуальный партнёр вашего бизнеса.">
           <span class="ac-title__row ac-title__row--1">
-            <span class="ac-word ac-word--1" data-i18n="aboutTitle1Word">Экспертная</span>
+            <span class="ac-word ac-word--1" data-i18n="aboutTitle1Word">ФОКУС</span>
           </span>
           <span class="ac-title__row ac-title__row--2">
-            <span class="ac-word ac-word--2" data-i18n="aboutTitle1Rest">компания.</span>
+            <span class="ac-word ac-word--2" data-i18n="aboutTitle1Rest">визуальный</span>
           </span>
           <span class="ac-title__row ac-title__row--3">
             <span class="ac-word ac-word--3">
-              <span class="ac-title-lime" data-i18n="aboutTitle2Word">Большая</span>
+              <span class="ac-title-lime" data-i18n="aboutTitle2Word">партнёр</span>
             </span>
           </span>
           <span class="ac-title__row ac-title__row--4">
-            <span class="ac-word ac-word--4" data-i18n="aboutTitle2Rest">команда.</span>
+            <span class="ac-word ac-word--4" data-i18n="aboutTitle2Rest">вашего бизнеса.</span>
           </span>
         </h2>
         
         <div class="ac-divider about-anim" data-delay="100"></div>
         
-        <p class="ac-lead about-anim" data-delay="150">
-          <strong data-i18n="aboutBrand">Фокус</strong> <span data-i18n="aboutLeadRest">— российская фотокомпания из Анапы. Снимаем пространства, людей и события.</span>
+        <p class="ac-lead about-anim" data-delay="150" data-i18n="aboutLeadTitle">
+          От фотографии до комплексного визуального сопровождения.
         </p>
-        <p class="ac-text about-anim" data-delay="200" data-i18n="aboutText">
-          Фотографы, видеографы, менеджеры, разработчики и маркетологи — объединяем разные навыки и внимание к деталям в одной команде.
+        <p class="ac-text about-anim" data-delay="180">
+          <strong data-i18n="aboutBrand">ФОКУС</strong> <span data-i18n="aboutLeadRest">- продакшн-компания, специализирующаяся на создании профессионального визуального контента.</span>
+        </p>
+        <p class="ac-text about-anim" data-delay="220" data-i18n="aboutText">
+          Объединяем фотографию, видеопроизводство и маркетинговые решения, помогая отелям, курортам и бизнесу формировать сильный визуальный образ.
         </p>
 
         <div class="ac-dirs about-anim" data-delay="250">
-          <div class="ac-dir"><span data-i18n="aboutStat1">Интерьеры</span></div>
-          <div class="ac-dir"><span data-i18n="aboutStat2">Отели</span></div>
-          <div class="ac-dir"><span data-i18n="aboutStat3">Мероприятия</span></div>
+          <div class="ac-dir"><span data-i18n="aboutStat1">Интерьерная съёмка</span></div>
+          <div class="ac-dir"><span data-i18n="aboutStat2">Отели и курорты</span></div>
+          <div class="ac-dir"><span data-i18n="aboutStat3">Видеопродакшн</span></div>
+          <div class="ac-dir"><span data-i18n="aboutStat4">Мероприятия</span></div>
         </div>
       </div>
 
@@ -1331,17 +1340,20 @@
         projects: 'ПРОЕКТЫ',
         projectsNav: 'Проекты',
         contacts: 'КОНТАКТЫ',
-        tagline1: 'ВЫДЕЛЯЕМ ГЛАВНОЕ.',
-        tagline2: 'СОЗДАЁМ ТО, ЧТО ХОЧЕТСЯ РАССМАТРИВАТЬ.',
+        tagline1: 'СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ ВАШЕГО БИЗНЕСА.',
+        heroSubline: 'Профессиональная фото- и видеосъёмка для отелей, курортов и коммерческих пространств.',
+        heroDesc: 'От интерьерной фотографии и архитектуры до гостевого фотосервиса, видеопродакшна и съёмки мероприятий.',
+        heroDiscuss: 'ОБСУДИТЬ ПРОЕКТ',
         aboutEyebrow: 'О КОМПАНИИ',
-        aboutTitle1Word: 'ЭКСПЕРТНАЯ',
-        aboutTitle1Rest: 'КОМПАНИЯ.',
-        aboutTitle2Word: 'БОЛЬШАЯ',
-        aboutTitle2Rest: 'КОМАНДА.',
+        aboutTitle1Word: 'ФОКУС',
+        aboutTitle1Rest: 'ВИЗУАЛЬНЫЙ',
+        aboutTitle2Word: 'ПАРТНЁР',
+        aboutTitle2Rest: 'ВАШЕГО БИЗНЕСА.',
         aboutTitle3: '',
+        aboutLeadTitle: 'От фотографии до комплексного визуального сопровождения.',
         aboutBrand: 'ФОКУС',
-        aboutLeadRest: ' — российская фотокомпания из Анапы. Снимаем пространства, людей и события.',
-        aboutText: 'Фотографы, видеографы, менеджеры, разработчики и маркетологи — объединяем разные навыки и внимание к деталям в одной команде.',
+        aboutLeadRest: ' - продакшн-компания, специализирующаяся на создании профессионального визуального контента.',
+        aboutText: 'Объединяем фотографию, видеопроизводство и маркетинговые решения, помогая отелям, курортам и бизнесу формировать сильный визуальный образ.',
         aboutStatYears: 'ГОДА',
         aboutStatProjects: 'ПРОЕКТОВ',
         aboutStatTeam: 'СПЕЦИАЛИСТОВ',
@@ -1349,15 +1361,16 @@
         aboutDirection2: 'Съёмка гостей',
         aboutDirection3: 'Живые моменты',
         aboutStatMeta1: 'ПРОСТРАНСТВО',
-        aboutStat1: 'ИНТЕРЬЕРЫ',
+        aboutStat1: 'Интерьерная съёмка',
         aboutStatMeta2: 'ГОСТИ',
-        aboutStat2: 'ОТЕЛИ',
-        aboutStatMeta3: 'СОБЫТИЯ',
-        aboutStat3: 'МЕРОПРИЯТИЯ',
+        aboutStat2: 'Отели и курорты',
+        aboutStatMeta3: 'ВИДЕО',
+        aboutStat3: 'Видеопродакшн',
+        aboutStat4: 'Мероприятия',
         aboutMediaNote: 'ВИЗУАЛ, КОТОРЫЙ РАБОТАЕТ НА БРЕНД',
-        aboutMission: 'Мы не просто снимаем — мы создаём визуальный язык, на котором бизнес говорит с клиентом.',
+        aboutMission: 'Мы не просто снимаем - мы создаём визуальный язык, на котором бизнес говорит с клиентом.',
         discuss: 'ОБСУДИТЬ',
-        worksCta: 'СМОТРЕТЬ РАБОТЫ',
+        worksCta: 'НАШИ РАБОТЫ',
         servicesEyebrow: 'УСЛУГИ И ПРОДАКШН',
         servicesTitle1: 'СНИМАЕМ ПРОСТРАНСТВА,',
         servicesTitle2: 'В КОТОРЫХ ХОЧЕТСЯ ОКАЗАТЬСЯ.',
@@ -1603,19 +1616,22 @@
         projects: 'PROJECTS',
         projectsNav: 'Projects',
         contacts: 'CONTACTS',
-        tagline1: 'WE HIGHLIGHT WHAT MATTERS.',
-        tagline2: 'WE CREATE IMAGES YOU WANT TO KEEP LOOKING AT.',
+        tagline1: 'CRAFTING THE VISUAL IDENTITY OF YOUR BUSINESS.',
+        heroSubline: 'Professional photography and video production for hotels, resorts, and commercial spaces.',
+        heroDesc: 'From interior & architectural photography to guest photo services, video production, and event coverage.',
+        heroDiscuss: 'DISCUSS PROJECT',
         discuss: 'DISCUSS',
-        worksCta: 'VIEW WORKS',
+        worksCta: 'OUR WORKS',
         aboutEyebrow: 'ABOUT',
-        aboutTitle1Word: 'EXPERT',
-        aboutTitle1Rest: 'COMPANY.',
-        aboutTitle2Word: 'LARGE',
-        aboutTitle2Rest: 'TEAM.',
+        aboutTitle1Word: 'FOCUS',
+        aboutTitle1Rest: 'VISUAL',
+        aboutTitle2Word: 'PARTNER',
+        aboutTitle2Rest: 'FOR YOUR BUSINESS.',
         aboutTitle3: '',
+        aboutLeadTitle: 'From photography to full-cycle visual production.',
         aboutBrand: 'FOCUS',
-        aboutLeadRest: ' — a Russian photography company from Anapa. We photograph spaces, people and events.',
-        aboutText: 'Photographers, videographers, managers, developers and marketers — bringing different skills and an eye for detail together in one team.',
+        aboutLeadRest: ' is a production company specializing in professional visual content.',
+        aboutText: 'We unite photography, video production, and marketing solutions to help hotels, resorts, and businesses build a strong visual presence.',
         aboutStatYears: 'YEARS',
         aboutStatProjects: 'PROJECTS',
         aboutStatTeam: 'SPECIALISTS',
@@ -1623,11 +1639,12 @@
         aboutDirection2: 'Guest photography',
         aboutDirection3: 'Moments in motion',
         aboutStatMeta1: 'SPACE',
-        aboutStat1: 'INTERIORS',
+        aboutStat1: 'Interior photography',
         aboutStatMeta2: 'GUESTS',
-        aboutStat2: 'HOTELS',
-        aboutStatMeta3: 'EVENTS',
-        aboutStat3: 'EVENTS',
+        aboutStat2: 'Hotels & resorts',
+        aboutStatMeta3: 'VIDEO',
+        aboutStat3: 'Video production',
+        aboutStat4: 'Events',
         aboutMediaNote: 'VISUALS THAT WORK FOR THE BRAND',
         aboutMission: 'We don\'t just shoot — we craft the visual language through which your business speaks to clients.',
         servicesEyebrow: 'PRODUCTION & SERVICES',

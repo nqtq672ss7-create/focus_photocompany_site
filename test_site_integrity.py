@@ -191,9 +191,11 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertIn('u-nowrap', html)
         self.assertIn('+7 (929) 850-85-03', html)
         
-        # Professional wording in About section (not amateur 'Молодая')
-        self.assertIn('экспертная', html.lower())
+        # Professional B2B positioning in Hero & About sections
+        self.assertIn('создаём визуальный образ вашего бизнеса', html.lower())
+        self.assertIn('продакшн-компания', html.lower())
         self.assertNotIn('молодая', html.lower())
+        self.assertNotIn('российская фотокомпания из анапы', html.lower())
         
         self.assertIn('id="leadHandoffModal"', html)
         self.assertIn('FocusLeadDispatcher', html)
