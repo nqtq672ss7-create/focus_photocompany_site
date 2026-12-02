@@ -35,9 +35,17 @@
     if (!viewport || !url) return;
     if (!viewport.querySelector('iframe')) {
       viewport.innerHTML =
+        '<button type="button" class="tour-fs-close" data-tour-close aria-label="Свернуть 3D-тур">&times; Закрыть</button>' +
         '<iframe src="' + url + '" sandbox="allow-scripts allow-same-origin" allow="xr-spatial-tracking; gyroscope; accelerometer" loading="eager" title="Интерактивный 3D-тур 360"></iframe>' +
         '<a href="../index.html#contacts" class="tour-brand-shield">Заказать 3D-тур в ФОКУС &rarr;</a>';
     }
+  }
+
+  function closeAllToursFs() {
+    document.querySelectorAll('.tour-card__viewport.is-fullscreen').forEach(function (vp) {
+      vp.classList.remove('is-fullscreen');
+    });
+    document.body.style.overflow = '';
   }
 
   document.addEventListener('click', function (e) {
@@ -48,6 +56,13 @@
         btn.getAttribute('data-video-src'),
         btn.getAttribute('data-video-title')
       );
+      return;
+    }
+
+    const closeTourBtn = e.target.closest('[data-tour-close]');
+    if (closeTourBtn) {
+      e.preventDefault();
+      closeAllToursFs();
       return;
     }
 
@@ -67,11 +82,8 @@
       launchTour(card, url);
       const viewport = card && card.querySelector('.tour-card__viewport');
       if (viewport) {
-        if (viewport.requestFullscreen) {
-          viewport.requestFullscreen().catch(function () {});
-        } else if (viewport.webkitRequestFullscreen) {
-          viewport.webkitRequestFullscreen();
-        }
+        viewport.classList.add('is-fullscreen');
+        document.body.style.overflow = 'hidden';
       }
     }
   });
@@ -83,8 +95,11 @@
     });
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
-      closeVideo();
+    if (e.key === 'Escape') {
+      if (modal && modal.classList.contains('is-open')) {
+        closeVideo();
+      }
+      closeAllToursFs();
     }
   });
 })();

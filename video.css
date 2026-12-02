@@ -558,6 +558,49 @@
   background: #d8ff52;
 }
 
+/* Universal CSS Fullscreen mode for 3D tours (works on iOS Safari, Telegram & Desktop) */
+.tour-card__viewport.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100dvh;
+  aspect-ratio: auto;
+  background: #000000;
+  border-radius: 0;
+}
+
+.tour-fs-close {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 25;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px; /* pill */
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.86);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tour-fs-close:hover {
+  background: #CAFF1C;
+  color: #000000;
+  border-color: #CAFF1C;
+}
+
+.tour-card__viewport.is-fullscreen .tour-fs-close {
+  display: inline-flex;
+}
+
 .tour-card__placeholder {
   position: absolute;
   inset: 0;
