@@ -4,14 +4,14 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://focus-photocompany.ru/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://focus-photocompany.ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://focus-photocompany.ru/?lang=en" />
     <image:image>
       <image:loc>https://focus-photocompany.ru/assets/og-image.jpg</image:loc>
-      <image:title>Интерьерная фотосъёмка в Анапе — фотокомпания ФОКУС</image:title>
+      <image:title>Интерьерная фотосъёмка в Анапе - фотокомпания ФОКУС</image:title>
       <image:caption>Премиальная архитектурная и интерьерная фотосъёмка отелей и вилл в Анапе и на Юге России</image:caption>
     </image:image>
     <image:image>
@@ -19,14 +19,18 @@
       <image:title>Интерьер отеля премиум-класса</image:title>
       <image:caption>Световой дизайн и интерьерная фотосъёмка лобби бутик-отеля в Анапе</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://focus-photocompany.ru/assets/about-card-1.webp</image:loc>
-      <image:title>Интерьерная съёмка жилых и коммерческих пространств</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://focus-photocompany.ru/assets/hotel-guest-15.webp</image:loc>
-      <image:title>Отельная фотосъёмка и Lifestyle гостей</image:title>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/interyernaya-fotosemka-anapa.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/fotosemka-oteley-anapa.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://focus-photocompany.ru/projects.html</loc>
@@ -41,10 +45,46 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://focus-photocompany.ru/projects/starinnaya.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/projects/more.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/projects/brynza.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/projects/shato-andre.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/projects/garantiya.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://focus-photocompany.ru/projects/corporate.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://focus-photocompany.ru/video/showreel.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://focus-photocompany.ru/video/drone.html</loc>
@@ -68,41 +108,29 @@
     <loc>https://focus-photocompany.ru/video/airport.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://focus-photocompany.ru/video/tours-360.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://focus-photocompany.ru/projects/garantiya.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://focus-photocompany.ru/projects/corporate.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://focus-photocompany.ru/privacy.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://focus-photocompany.ru/terms.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://focus-photocompany.ru/cookies.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

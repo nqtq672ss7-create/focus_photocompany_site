@@ -232,9 +232,11 @@ class SiteIntegrityTest(unittest.TestCase):
         # 2. sitemap.xml freshness and schema
         with open(os.path.join(root, 'sitemap.xml'), 'r', encoding='utf-8') as f:
             sitemap = f.read()
-        self.assertIn('<lastmod>2026-11-06</lastmod>', sitemap)
+        self.assertIn('<lastmod>2026-12-02</lastmod>', sitemap)
         self.assertIn('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', sitemap)
         self.assertIn('og-image.jpg', sitemap)
+        self.assertIn('interyernaya-fotosemka-anapa.html', sitemap)
+        self.assertIn('fotosemka-oteley-anapa.html', sitemap)
 
         # 3. 404.html existence and noindex
         f404_path = os.path.join(root, '404.html')
