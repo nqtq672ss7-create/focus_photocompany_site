@@ -4505,10 +4505,10 @@ html {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 8px;
-    font-size: 9.5px;
+    padding: 6px 7px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     color: rgba(244, 241, 233, 0.72);
     border-radius: 999px;
     white-space: nowrap;
@@ -4516,8 +4516,8 @@ html {
     transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
   }
   .nav-panel__cta {
-    padding: 6px 10px;
-    font-size: 9.5px;
+    padding: 6px 9px;
+    font-size: 9px;
     letter-spacing: 0.02em;
   }
   .nav-panel__link:hover,
