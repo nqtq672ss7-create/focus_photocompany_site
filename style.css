@@ -1017,6 +1017,11 @@ html {
   grid-column: span 5;
 }
 
+.srv8-card--full {
+  grid-column: span 12;
+  min-height: 360px;
+}
+
 .srv8-card:hover {
   transform: translateY(-4px);
   border-color: rgba(202, 255, 28, 0.5);

@@ -533,6 +533,31 @@
   display: block;
 }
 
+/* Covers third-party 'Order tour' CTA inside iframe & keeps client inside FOCUS */
+.tour-brand-shield {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px; /* pill */
+  background: #CAFF1C;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.tour-brand-shield:hover {
+  background: #d8ff52;
+}
+
 .tour-card__placeholder {
   position: absolute;
   inset: 0;

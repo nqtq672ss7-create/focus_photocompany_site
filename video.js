@@ -4,25 +4,21 @@
   const modal = document.getElementById('vidModal');
   const player = document.getElementById('vidModalPlayer');
   const titleEl = document.getElementById('vidModalTitle');
-  const extLink = document.getElementById('vidModalExt');
   const closeBtn = document.getElementById('vidModalClose');
 
-  function openVideo(src, title, fallbackUrl) {
+  function openVideo(src, title) {
     if (!modal || !player) return;
     titleEl.textContent = title || 'Видеоролик ФОКУС';
-    if (extLink) {
-      if (fallbackUrl) {
-        extLink.href = fallbackUrl;
-        extLink.style.display = 'inline';
-      } else {
-        extLink.style.display = 'none';
-      }
-    }
+    player.setAttribute('playsinline', '');
+    player.setAttribute('webkit-playsinline', '');
     player.src = src;
     player.load();
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    player.play().catch(function () {});
+    const playPromise = player.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(function () {});
+    }
   }
 
   function closeVideo() {
@@ -34,14 +30,23 @@
     document.body.style.overflow = '';
   }
 
+  function launchTour(card, url) {
+    const viewport = card && card.querySelector('.tour-card__viewport');
+    if (!viewport || !url) return;
+    if (!viewport.querySelector('iframe')) {
+      viewport.innerHTML =
+        '<iframe src="' + url + '" sandbox="allow-scripts allow-same-origin" allow="xr-spatial-tracking; gyroscope; accelerometer" loading="eager" title="Интерактивный 3D-тур 360"></iframe>' +
+        '<a href="../index.html#contacts" class="tour-brand-shield">Заказать 3D-тур в ФОКУС &rarr;</a>';
+    }
+  }
+
   document.addEventListener('click', function (e) {
     const btn = e.target.closest('[data-video-src]');
     if (btn) {
       e.preventDefault();
       openVideo(
         btn.getAttribute('data-video-src'),
-        btn.getAttribute('data-video-title'),
-        btn.getAttribute('data-video-fallback')
+        btn.getAttribute('data-video-title')
       );
       return;
     }
@@ -49,12 +54,24 @@
     const tourBtn = e.target.closest('[data-tour-url]');
     if (tourBtn) {
       e.preventDefault();
-      const url = tourBtn.getAttribute('data-tour-url');
       const card = tourBtn.closest('.tour-card');
+      launchTour(card, tourBtn.getAttribute('data-tour-url'));
+      return;
+    }
+
+    const fsBtn = e.target.closest('[data-tour-fullscreen]');
+    if (fsBtn) {
+      e.preventDefault();
+      const card = fsBtn.closest('.tour-card');
+      const url = fsBtn.getAttribute('data-tour-fullscreen');
+      launchTour(card, url);
       const viewport = card && card.querySelector('.tour-card__viewport');
-      if (viewport && url) {
-        viewport.innerHTML =
-          '<iframe src="' + url + '" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen loading="eager" title="Интерактивный 3D-тур 360"></iframe>';
+      if (viewport) {
+        if (viewport.requestFullscreen) {
+          viewport.requestFullscreen().catch(function () {});
+        } else if (viewport.webkitRequestFullscreen) {
+          viewport.webkitRequestFullscreen();
+        }
       }
     }
   });
