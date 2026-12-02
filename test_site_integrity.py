@@ -303,7 +303,14 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertIn('Отель «Старинная Анапа»', projects_html)
         self.assertFalse(os.path.exists(os.path.join(root, 'projects', 'shato.html')))
 
-        expected_counts = {'more': 109, 'brynza': 90, 'starinnaya': 155, 'shato-andre': 21}
+        expected_counts = {
+            'more': 109,
+            'brynza': 90,
+            'starinnaya': 155,
+            'shato-andre': 21,
+            'garantiya': 24,
+            'corporate': 24,
+        }
         for slug, expected_count in expected_counts.items():
             self.assertIn(f'projects/{slug}.html', projects_html)
             page_path = os.path.join(root, 'projects', f'{slug}.html')
@@ -317,6 +324,28 @@ class SiteIntegrityTest(unittest.TestCase):
             self.assertIn('aspect-ratio:', p_html)
             self.assertIn('thumb-', p_html)
             self.assertEqual(p_html.count('class="case-photo-item"'), expected_count)
+
+    def test_video_section_integrity(self):
+        root = os.path.dirname(__file__)
+        with open(os.path.join(root, 'index.html'), 'r', encoding='utf-8') as f:
+            index_html = f.read()
+        self.assertIn('href="video.html"', index_html)
+        self.assertIn('ВИДЕО', index_html)
+
+        for req_file in ['video.html', 'video.css', 'video.js', 'assets/video/showreel-hero-loop.mp4']:
+            self.assertTrue(os.path.exists(os.path.join(root, req_file)), f'{req_file} must exist')
+
+        subpages = ['showreel', 'drone', 'developer', 'commercial', 'airport', 'tours-360']
+        with open(os.path.join(root, 'video.html'), 'r', encoding='utf-8') as f:
+            vh = f.read()
+        for sp in subpages:
+            self.assertIn(f'video/{sp}.html', vh)
+            self.assertTrue(os.path.exists(os.path.join(root, 'video', f'{sp}.html')))
+
+        with open(os.path.join(root, 'video', 'tours-360.html'), 'r', encoding='utf-8') as f:
+            th = f.read()
+        for tour_slug in ['3d-tour-aurus', '3dtour-mercedes-eq5', 'skoltech', 'depo']:
+            self.assertIn(tour_slug, th)
 
 if __name__ == '__main__':
     unittest.main()
