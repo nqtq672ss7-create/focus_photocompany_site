@@ -2671,17 +2671,19 @@
         }
       },
 
-      // 2. Background POST (When serverless/backend is active)
+      // 2. Background POST to Yandex Cloud Function -> MAX group chat
       async postWebhook(lead) {
         if (!window.location.protocol.startsWith('http')) return;
+        const endpoint = 'https://functions.yandexcloud.net/d4eh9uu0v02i7lao16sn';
         try {
-          await fetch('/api/send-lead', {
+          await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(lead)
+            body: JSON.stringify(lead),
+            keepalive: true
           });
         } catch (err) {
-          // Expected on static hosting; local ledger + TG handoff handles it
+          console.warn('MAX lead webhook failed:', err);
         }
       },
 
