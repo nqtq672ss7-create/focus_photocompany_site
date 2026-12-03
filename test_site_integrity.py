@@ -146,7 +146,7 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertNotIn('AggregateRating', html) # No fabricated reviews schema
         
         # Contacts & Domain hygiene
-        self.assertNotIn('https://max.ru', html) # Banned placeholder link
+        self.assertIn('https://max.ru/se15263592_bot', html)  # Real MAX bot link
         self.assertNotIn('info@focus-photo.ru', html) # Must be info@focus-photocompany.ru
         self.assertNotIn('focus-photo.ru', html)
 
