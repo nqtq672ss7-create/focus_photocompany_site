@@ -14,15 +14,12 @@
   const bar = document.createElement('div');
   bar.className = 'mob-nav-bar';
   bar.innerHTML =
-    '<a class="mob-nav-bar__brand" href="' + homeHref + '" aria-label="ФОКУС — на главную">' +
-      '<span class="mob-nav-bar__dot" aria-hidden="true"></span>' +
-      '<span>ФОКУС</span>' +
-    '</a>' +
+    '<a class="mob-nav-bar__brand" href="' + homeHref + '" aria-label="ФОКУС — на главную">ФОКУС</a>' +
     '<div class="mob-nav-bar__right">' +
       '<a class="mob-nav-bar__cta" href="' + ctaHref + '">' + ctaText + '</a>' +
       '<button type="button" class="mob-nav-bar__toggle" aria-label="Открыть меню" aria-expanded="false">' +
-        '<svg class="mob-nav-bar__icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>' +
-        '<svg class="mob-nav-bar__icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
+        '<svg class="mob-nav-bar__icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>' +
+        '<svg class="mob-nav-bar__icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
       '</button>' +
     '</div>';
 
