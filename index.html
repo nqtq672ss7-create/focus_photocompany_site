@@ -60,7 +60,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261204_nav2">
+  <link rel="stylesheet" href="style.css?v=20261204_hero_v1">
 
   <!-- SCHEMA.ORG JSON-LD (Search Engine Rich Snippets) -->
   <script type="application/ld+json">
@@ -261,10 +261,7 @@
 
   <main class="hero" id="hero" aria-label="Главный экран сайта фотокомпании ФОКУС">
     <div class="hero__image" aria-hidden="true"></div>
-    <video class="hero__video" aria-hidden="true" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/focus-lobby.webp">
-      <source media="(max-width: 768px)" src="assets/focus-hero-mobile.mp4" type="video/mp4">
-      <source src="assets/focus-hero.mp4" type="video/mp4">
-    </video>
+    <video class="hero__video" id="heroVideo" aria-hidden="true" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/focus-lobby.webp" src="assets/focus-hero-mobile.mp4"></video>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
 
@@ -4414,36 +4411,33 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // Pinned Hero cinematic parallax depth via native ScrollTrigger (Desktop only)
-      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        const mm = gsap.matchMedia();
-
-        // Desktop (> 768px): cinematic parallax depth with momentum damping
-        mm.add('(min-width: 769px)', () => {
-          gsap.to('.hero__content', {
-            y: '-=90',
-            opacity: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.hero',
-              start: 'top top',
-              end: '60% top',
-              scrub: 0.5
-            }
-          });
-
-          gsap.to('.hero__video', {
-            y: 45,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.hero',
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.5
-            }
-          });
+      // Rock-solid Hero video autoplay (fast 1.5MB H.264 Main on mobile, 4K on desktop)
+      if (heroVideoEl) {
+        const isDesktop = window.innerWidth > 768;
+        const targetSrc = isDesktop ? 'assets/focus-hero.mp4' : 'assets/focus-hero-mobile.mp4';
+        if (!heroVideoEl.getAttribute('src') || !heroVideoEl.getAttribute('src').includes(targetSrc)) {
+          heroVideoEl.src = targetSrc;
+          heroVideoEl.load();
+        }
+        heroVideoEl.muted = true;
+        heroVideoEl.defaultMuted = true;
+        heroVideoEl.playsInline = true;
+        const tryPlayHero = () => {
+          if (heroVideoEl.paused && (window.pageYOffset || 0) <= (window.innerHeight || 700)) {
+            heroVideoEl.muted = true;
+            heroVideoEl.play().catch(() => {});
+          }
+        };
+        tryPlayHero();
+        heroVideoEl.addEventListener('canplay', tryPlayHero, { once: true });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) tryPlayHero();
         });
+        window.addEventListener('touchstart', tryPlayHero, { once: true, passive: true });
+        window.addEventListener('pointerdown', tryPlayHero, { once: true, passive: true });
       }
+
+      // Disabled GSAP scrub parallax on Hero to guarantee zero scroll jitter on all devices
 
       // Native smooth anchor links
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {

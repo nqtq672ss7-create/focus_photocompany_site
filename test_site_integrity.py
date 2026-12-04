@@ -174,7 +174,8 @@ class SiteIntegrityTest(unittest.TestCase):
         
         # User requirement: lightweight mobile hero video stream
         self.assertIn('assets/focus-hero-mobile.mp4', html)
-        self.assertIn('media="(max-width: 768px)"', html)
+        self.assertIn('assets/focus-hero-mobile.mp4', html)
+        self.assertIn('tryPlayHero', html)
         
         # User requirement: clean contacts studio address without overflowing suffix
         self.assertIn('contactsCard3Address: \'г. Анапа, Пионерский проспект, 47\'', html)
