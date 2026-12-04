@@ -842,3 +842,5 @@
     align-items: flex-start;
   }
 }
+
+.vid-section { content-visibility: auto; contain-intrinsic-size: auto 640px; }

@@ -49,9 +49,13 @@
 
   <!-- WEB APP MANIFEST & FAVICONS (Google & Yandex Search Results Compliant) -->
   <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="assets/focus-lobby.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/focus-hero-logo.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -60,7 +64,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261204_hero_v1">
+  <link rel="stylesheet" href="style.css?v=20261204_perf1">
 
   <!-- SCHEMA.ORG JSON-LD (Search Engine Rich Snippets) -->
   <script type="application/ld+json">
@@ -365,7 +369,7 @@
         </div>
 
         <div class="ac-visual">
-          <video class="ac-video" muted loop playsinline preload="metadata">
+          <video class="ac-video" muted loop playsinline preload="none">
             <source src="assets/bg-video.mp4" type="video/mp4">
           </video>
         </div>
@@ -591,7 +595,7 @@
                 <blockquote class="rev23-spot__quote" id="rev23Quote">Кать, привет! Наконец дошли руки написать. Ваш фотограф приехал в 5 утра, пока гости еще спали, спокойно отснял бассейн на рассвете и никому не мешал. Выгрузили фото на Островок, и <mark class="rev23-hl">люксы на август разобрали за 4 дня</mark>. Спасибо всей команде!</blockquote>
                 <div class="rev23-spot__meta">
                   <div class="rev23-author">
-                    <img src="assets/avatars/avatar_square_3.webp" alt="Сергей Павлов" class="rev23-avatar" id="rev23Avatar">
+                    <img src="assets/avatars/avatar_square_3.webp" alt="Сергей Павлов" class="rev23-avatar" id="rev23Avatar" loading="lazy" decoding="async">
                     <div class="rev23-mono" id="rev23Mono" style="display:none;"></div>
                     <div>
                       <h4 class="rev23-name" id="rev23Name">Сергей Павлов</h4>
@@ -1162,7 +1166,7 @@
           <a href="#hero" class="footer-brand__logo-wrap" aria-label="ФОКУС — на главную">
             <picture>
               <source srcset="assets/logo-focus.webp" type="image/webp">
-              <img src="assets/logo-focus.png" alt="ФОКУС фотокомпания" class="footer-brand__logo">
+              <img src="assets/logo-focus.png" alt="ФОКУС фотокомпания" class="footer-brand__logo" loading="lazy" decoding="async">
             </picture>
           </a>
           <p class="footer-brand__desc" data-i18n="footerBrandDesc">

@@ -7658,3 +7658,16 @@ html {
     animation: none;
   }
 }
+
+
+/* ── MOBILE & DESKTOP RENDER PERFORMANCE (content-visibility for off-screen sections) ── */
+#services,
+#works,
+#clients,
+#reviews,
+#calculator,
+#contacts,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
