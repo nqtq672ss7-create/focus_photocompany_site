@@ -74,25 +74,36 @@
         "alternateName": "Focus Photo Company",
         "url": "https://focus-photocompany.ru",
         "logo": "https://focus-photocompany.ru/favicon.svg",
-        "image": "https://focus-photocompany.ru/assets/og-image.jpg",
+        "image": "https://focus-photocompany.ru/assets/og-focus-v4.jpg",
         "telephone": "+7-929-850-85-03",
         "email": "info@focus-photocompany.ru",
         "priceRange": "₽₽",
         "hasMap": "https://yandex.ru/maps/-/CDuPZ22W",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Пионерский проспект, 47",
-          "addressLocality": "Анапа",
-          "addressRegion": "Краснодарский край",
-          "postalCode": "353456",
-          "addressCountry": "RU"
-        },
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "ул. Нижегородская, 74",
+            "addressLocality": "Москва",
+            "addressRegion": "Москва",
+            "postalCode": "109052",
+            "addressCountry": "RU"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Пионерский проспект, 47",
+            "addressLocality": "Анапа",
+            "addressRegion": "Краснодарский край",
+            "postalCode": "353456",
+            "addressCountry": "RU"
+          }
+        ],
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": "44.8949",
           "longitude": "37.3163"
         },
         "areaServed": [
+          { "@type": "City", "name": "Москва" },
           { "@type": "City", "name": "Анапа" },
           { "@type": "AdministrativeArea", "name": "Краснодарский край" },
           { "@type": "City", "name": "Новороссийск" },
@@ -109,6 +120,7 @@
           }
         ],
         "sameAs": [
+          "https://max.ru/se15263592_bot",
           "https://t.me/zakonpudova",
           "https://wa.me/79298508503"
         ]
@@ -233,8 +245,21 @@
     ]
   }
   </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114902151', 'ym');
+
+    ym(114902151, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
 </head>
 <body id="top">
+  <noscript><div><img src="https://mc.yandex.ru/watch/114902151" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -2832,14 +2857,37 @@
         }
       },
 
+      trackGoal(goalName) {
+        try {
+          if (typeof window.ym === 'function') {
+            window.ym(114902151, 'reachGoal', goalName);
+          }
+        } catch (_) {}
+      },
+
       // Master Dispatcher
       async dispatch(leadData) {
         this.saveLocal(leadData);
         const result = await this.postWebhook(leadData);
+        if (result && result.ok) {
+          const isCalc = leadData.source === 'configurator' || leadData.source === 'configurator_2packages';
+          this.trackGoal(isCalc ? 'lead_calc_submit' : 'lead_form_submit');
+        }
         this.showHandoffModal(leadData, result.ok);
         return result;
       }
     };
+
+    // Track outbound messenger & phone clicks in Yandex.Metrika
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (href.includes('max.ru')) FocusLeadDispatcher.trackGoal('click_max');
+      else if (href.includes('t.me/')) FocusLeadDispatcher.trackGoal('click_tg');
+      else if (href.includes('wa.me/')) FocusLeadDispatcher.trackGoal('click_wa');
+      else if (href.startsWith('tel:')) FocusLeadDispatcher.trackGoal('click_phone');
+    }, { passive: true });
 
     // Modal listeners
     const leadCloseBtn = document.getElementById('leadHandoffClose');

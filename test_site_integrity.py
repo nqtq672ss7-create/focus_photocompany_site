@@ -271,7 +271,7 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertIn('<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">', index_html)
         self.assertIn('og:image:width" content="1200"', index_html)
         self.assertIn('og:image:height" content="630"', index_html)
-        self.assertIn('og-image.jpg', index_html)
+        self.assertIn('og-focus-v4.jpg', index_html)
         self.assertIn('BreadcrumbList', index_html)
         self.assertIn('WebSite', index_html)
 
@@ -431,6 +431,33 @@ class SiteIntegrityTest(unittest.TestCase):
             wf = wf_path.read_text(encoding='utf-8')
             self.assertNotIn('serve.py', wf)
             self.assertNotIn('leads_dashboard.html', wf)
+
+        # 6. Yandex.Metrika 114902151 + goals, zero GA4/GTM, valid JSON-LD on key pages
+        import json
+        for goal in ('lead_calc_submit', 'lead_form_submit', 'click_max', 'click_tg', 'click_wa', 'click_phone'):
+            self.assertIn(goal, idx)
+        skip_ym = {'google8192371a9903b7b5.html', 'yandex_2e66d3fde62c041b.html', 'leads_dashboard.html'}
+        for p in root.rglob('*.html'):
+            if '.git' in p.parts or p.name in skip_ym:
+                continue
+            txt = p.read_text(encoding='utf-8', errors='ignore')
+            self.assertIn('114902151', txt, f'Missing Yandex.Metrika on {p}')
+            self.assertNotIn('googletagmanager.com', txt, f'152-FZ violation GTM on {p}')
+            self.assertNotIn('google-analytics.com', txt, f'152-FZ violation GA on {p}')
+
+        jsonld_pages = [
+            root / 'index.html',
+            root / 'projects.html',
+            root / 'video.html',
+            *sorted((root / 'projects').glob('*.html')),
+            *sorted((root / 'video').glob('*.html')),
+        ]
+        for p in jsonld_pages:
+            txt = p.read_text(encoding='utf-8')
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
+            self.assertTrue(blocks, f'Missing JSON-LD on {p}')
+            for b in blocks:
+                json.loads(b)
 
 if __name__ == '__main__':
     unittest.main()
