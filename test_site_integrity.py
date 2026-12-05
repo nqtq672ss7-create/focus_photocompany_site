@@ -349,6 +349,73 @@ class SiteIntegrityTest(unittest.TestCase):
             th = f.read()
         for tour_slug in ['3d-tour-aurus', '3dtour-mercedes-eq5', 'skoltech', 'depo']:
             self.assertIn(tour_slug, th)
+        self.assertIn('Mercedes-Benz EQS', th)
+        self.assertNotIn('>Mercedes-Benz EQ5<', th)
+
+    def test_p0_security_and_reliability_gates(self):
+        import importlib.util
+        import pathlib
+        import re
+
+        root = pathlib.Path(os.path.dirname(__file__))
+
+        # 1. CSS brace balance (prevents premature @media close breaking desktop footer)
+        css = (root / 'style.css').read_text(encoding='utf-8')
+        self.assertEqual(css.count('{'), css.count('}'), 'Unbalanced braces in style.css')
+
+        # 2. Index security, calculator payload, 152-FZ, no double hero download
+        idx = (root / 'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('specsBox.innerHTML', idx, 'XSS risk: specsBox must use safe DOM nodes')
+        self.assertIn("data.source === 'configurator_2packages'", idx)
+        self.assertIn('await this.postWebhook(leadData)', idx)
+        self.assertIn('if (!resp.ok)', idx)
+        self.assertNotRegex(idx, r'id="arhConsent"[^>]*checked')
+        self.assertNotRegex(idx, r'id="formConsent"[^>]*checked')
+        self.assertNotRegex(idx, r'id="heroVideo"[^>]*src=')
+
+        # 3. 152-FZ: zero Google Fonts links across all HTML/CSS, local fonts.css present
+        self.assertTrue((root / 'assets' / 'fonts' / 'fonts.css').exists())
+        for ext in ('*.html', '*.css'):
+            for p in root.rglob(ext):
+                if '.git' in p.parts:
+                    continue
+                txt = p.read_text(encoding='utf-8', errors='ignore')
+                self.assertNotIn('fonts.googleapis.com', txt, f'External Google Fonts in {p}')
+                self.assertNotIn('fonts.gstatic.com', txt, f'External Google Fonts in {p}')
+
+        # 4. MAX Cloud Function formats configurator_2packages & maps service slugs
+        spec = importlib.util.spec_from_file_location(
+            'max_lead_proxy', root / 'cloud_functions' / 'max_lead_proxy' / 'index.py'
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        calc_msg = mod._format_lead({
+            'source': 'configurator_2packages',
+            'contact': '+79990001122',
+            'objectType': 'Интерьер для дизайнера',
+            'frames': 30,
+            'package': 'Премиум пакет (Profoto)',
+            'city': 'г. Анапа',
+            'estimate': 'от 99 000 ₽',
+        })
+        self.assertIn('Премиум пакет (Profoto)', calc_msg)
+        self.assertIn('от 99 000 ₽', calc_msg)
+        self.assertIn('г. Анапа', calc_msg)
+
+        contact_msg = mod._format_lead({
+            'source': 'contacts_form',
+            'name': 'Анна',
+            'contact': '+79990001122',
+            'service': 'interiors',
+        })
+        self.assertIn('Интерьеры', contact_msg)
+
+        # 5. Clean GitHub Pages workflow excludes internal server files when present
+        wf_path = root / '.github' / 'workflows' / 'deploy-pages.yml'
+        if wf_path.exists():
+            wf = wf_path.read_text(encoding='utf-8')
+            self.assertNotIn('serve.py', wf)
+            self.assertNotIn('leads_dashboard.html', wf)
 
 if __name__ == '__main__':
     unittest.main()

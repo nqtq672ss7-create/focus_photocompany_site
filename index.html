@@ -51,11 +51,6 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" href="assets/focus-lobby.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/focus-hero-logo.webp" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -64,7 +59,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261204_scrollfix">
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+ href="style.css?v=20261204_scrollfix">
 
   <!-- SCHEMA.ORG JSON-LD (Search Engine Rich Snippets) -->
   <script type="application/ld+json">
@@ -265,7 +261,7 @@
 
   <main class="hero" id="hero" aria-label="Главный экран сайта фотокомпании ФОКУС">
     <div class="hero__image" aria-hidden="true"></div>
-    <video class="hero__video" id="heroVideo" aria-hidden="true" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/focus-lobby.webp" src="assets/focus-hero-mobile.mp4"></video>
+    <video class="hero__video" id="heroVideo" aria-hidden="true" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/focus-lobby.webp"></video>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
 
@@ -943,7 +939,7 @@
               <div class="arh-receipt-submit">
                 <input type="text" id="arhContactInput" class="arh-text-input" placeholder="+7 (___) ___-__-__ или @username в Telegram" autocomplete="tel" required>
                 <label class="arh-consent">
-                  <input type="checkbox" id="arhConsent" required checked>
+                  <input type="checkbox" id="arhConsent" required>
                   <span class="arh-consent__box" aria-hidden="true">
                     <svg viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -1126,7 +1122,7 @@
             </div>
 
             <label class="form-consent">
-              <input type="checkbox" id="formConsent" required checked>
+              <input type="checkbox" id="formConsent" required>
               <span class="form-consent__box" aria-hidden="true">
                 <svg viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
@@ -1984,22 +1980,32 @@
       navLinks.map((link) => [link.getAttribute('href'), link])
     );
 
-    if ('IntersectionObserver' in window) {
-      const sectionObserver = new IntersectionObserver((entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (!visible) return;
-        const link = sectionToLink.get(`#${visible.target.id}`);
-        if (!link) return;
-
-        navLinks.forEach((item) => item.classList.remove('is-active'));
-        link.classList.add('is-active');
-      }, { threshold: [0.35, 0.6, 0.8] });
-
-      observedSections.forEach((section) => sectionObserver.observe(section));
+    function updateActiveNavLink() {
+      const markerY = window.scrollY + Math.min(260, window.innerHeight * 0.32);
+      let activeSection = observedSections[0];
+      for (let i = 0; i < observedSections.length; i++) {
+        const sec = observedSections[i];
+        if (sec.offsetParent === null && sec.id !== 'top') continue;
+        const secTop = sec.id === 'top' ? 0 : sec.getBoundingClientRect().top + window.scrollY;
+        if (secTop <= markerY) {
+          activeSection = sec;
+        }
+      }
+      if (!activeSection) return;
+      const link = sectionToLink.get(`#${activeSection.id}`);
+      if (!link) return;
+      navLinks.forEach((item) => item.classList.toggle('is-active', item === link));
     }
+    let navTicking = false;
+    window.addEventListener('scroll', () => {
+      if (navTicking) return;
+      navTicking = true;
+      window.requestAnimationFrame(() => {
+        updateActiveNavLink();
+        navTicking = false;
+      });
+    }, { passive: true });
+    updateActiveNavLink();
 
     const aboutEl = document.getElementById('about');
     const worksEl = document.getElementById('works');
@@ -2682,64 +2688,125 @@
         }
       },
 
-      // 2. Background POST to Yandex Cloud Function -> MAX group chat
+      SERVICE_LABELS: {
+        interiors: 'Интерьеры',
+        hotels: 'Отели и ЖК',
+        video: 'Видеопродакшн',
+        aerial: 'Аэросъёмка',
+        architecture: 'Архитектура',
+        commercial: 'Коммерческая съёмка',
+        portrait: 'Деловой портрет',
+        reportage: 'Репортаж',
+        '3d': '3D-туры 360°',
+        other: 'Другое'
+      },
+
+      getServiceLabel(slug) {
+        if (!slug) return 'Интерьеры';
+        return this.SERVICE_LABELS[slug] || slug;
+      },
+
+      // 2. POST to Yandex Cloud Function -> MAX group chat
       async postWebhook(lead) {
-        if (!window.location.protocol.startsWith('http')) return;
+        if (!window.location.protocol.startsWith('http')) {
+          return { ok: false, error: 'offline_protocol' };
+        }
         const endpoint = 'https://functions.yandexcloud.net/d4eh9uu0v02i7lao16sn';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
         try {
-          await fetch(endpoint, {
+          const resp = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(lead),
-            keepalive: true
+            signal: controller.signal
           });
+          clearTimeout(timer);
+          if (!resp.ok) {
+            console.warn('MAX lead webhook HTTP error:', resp.status);
+            return { ok: false, status: resp.status };
+          }
+          let body = null;
+          try { body = await resp.json(); } catch (_) {}
+          if (body && body.ok === false) {
+            return { ok: false, status: resp.status, error: body.error || 'webhook_rejected' };
+          }
+          return { ok: true, status: resp.status };
         } catch (err) {
+          clearTimeout(timer);
           console.warn('MAX lead webhook failed:', err);
+          return { ok: false, error: String(err) };
         }
       },
 
-      // 3. UI Handoff Modal
-      showHandoffModal(data) {
+      // 3. UI Handoff Modal (XSS-safe DOM construction)
+      showHandoffModal(data, delivered = true) {
         const modal = document.getElementById('leadHandoffModal');
+        const titleEl = document.getElementById('leadHandoffTitle');
+        const leadEl = document.getElementById('leadHandoffLead');
         const specsBox = document.getElementById('leadHandoffSpecs');
         const tgBtn = document.getElementById('leadHandoffTgBtn');
         const waBtn = document.getElementById('leadHandoffWaBtn');
         if (!modal) return;
 
+        if (titleEl) {
+          titleEl.textContent = delivered ? 'Заявка отправлена!' : 'Отправьте заявку в мессенджер';
+        }
+        if (leadEl) {
+          leadEl.textContent = delivered
+            ? 'Ваша заявка уже доставлена команде ФОКУС в MAX. Управляющая Екатерина подготовит расчёт сметы и свяжется с вами в ближайшее время. Если хотите написать напрямую:'
+            : 'Автоматическая отправка временно недоступна, но ваши параметры сохранены. Нажмите на удобный мессенджер ниже, чтобы сразу передать расчёт Екатерине:';
+        }
+
+        const isCalc = data.source === 'configurator' || data.source === 'configurator_2packages';
+        const serviceLabel = this.getServiceLabel(data.service);
+
+        const appendRow = (parent, label, value) => {
+          const row = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.textContent = `${label}: `;
+          row.appendChild(strong);
+          row.appendChild(document.createTextNode(String(value)));
+          parent.appendChild(row);
+        };
+
         if (specsBox) {
-          if (data.source === 'configurator') {
-            specsBox.innerHTML = `
-              <div><strong>Контакт:</strong> ${data.contact || 'Не указан'}</div>
-              <div><strong>Объект:</strong> ${data.objectType}, ${data.frames} кадров</div>
-              <div><strong>ТЗ:</strong> ${data.tz}, <strong>Оплата:</strong> ${data.payment}</div>
-            `;
+          specsBox.textContent = '';
+          if (isCalc) {
+            appendRow(specsBox, 'Контакт', data.contact || 'Не указан');
+            appendRow(specsBox, 'Объект', `${data.objectType || '-'}, ${data.frames || '-'} кадров`);
+            if (data.package) appendRow(specsBox, 'Пакет', data.package);
+            if (data.city) appendRow(specsBox, 'Локация', data.city);
+            if (data.estimate) appendRow(specsBox, 'Ориентир сметы', data.estimate);
+            if (!data.package && data.tz) {
+              appendRow(specsBox, 'ТЗ и оплата', `${data.tz}, ${data.payment || '-'}`);
+            }
           } else {
-            specsBox.innerHTML = `
-              <div><strong>Имя:</strong> ${data.name || 'Клиент'}</div>
-              <div><strong>Контакт:</strong> ${data.contact || 'Не указан'}</div>
-              <div><strong>Направление:</strong> ${data.service}</div>
-              ${data.message ? `<div><strong>Комментарий:</strong> ${data.message}</div>` : ''}
-            `;
+            appendRow(specsBox, 'Имя', data.name || 'Клиент');
+            appendRow(specsBox, 'Контакт', data.contact || 'Не указан');
+            appendRow(specsBox, 'Направление', serviceLabel);
+            if (data.message) appendRow(specsBox, 'Комментарий', data.message);
           }
         }
 
         // Generate structured message for messengers
         let text = '';
-        if (data.source === 'configurator') {
-          text = `Здравствуйте, Екатерина! Отправил заявку из конфигуратора focus-photocompany.ru:\n\n` +
-            `• Объект: ${data.objectType}\n` +
-            `• Объём: ${data.frames} кадров\n` +
-            `• ТЗ: ${data.tz}\n` +
-            `• Оплата: ${data.payment}\n` +
-            `• Договор: ${data.contract}\n` +
-            `• Ретушь: ${data.retouch}\n` +
-            `• Контакт: ${data.contact}\n\n` +
+        if (isCalc) {
+          text = `Здравствуйте, Екатерина! Отправил заявку из калькулятора focus-photocompany.ru:\n\n` +
+            `• Объект: ${data.objectType || '-'}\n` +
+            `• Объём: ${data.frames || '-'} кадров\n` +
+            (data.package ? `• Пакет: ${data.package}\n` : '') +
+            (data.city ? `• Локация: ${data.city}\n` : '') +
+            (data.estimate ? `• Ориентир сметы: ${data.estimate}\n` : '') +
+            (data.contract ? `• Договор: ${data.contract}\n` : '') +
+            (data.rights ? `• Права: ${data.rights}\n` : '') +
+            `• Контакт: ${data.contact || 'Не указан'}\n\n` +
             `Хочу обсудить детали съёмки и получить смету.`;
         } else {
           text = `Здравствуйте, Екатерина! Отправил заявку с сайта focus-photocompany.ru:\n\n` +
             `• Имя: ${data.name || 'Клиент'}\n` +
-            `• Контакт: ${data.contact}\n` +
-            `• Направление: ${data.service}\n` +
+            `• Контакт: ${data.contact || 'Не указан'}\n` +
+            `• Направление: ${serviceLabel}\n` +
             (data.message ? `• Комментарий: ${data.message}\n\n` : '\n') +
             `Хочу обсудить проект.`;
         }
@@ -2768,8 +2835,9 @@
       // Master Dispatcher
       async dispatch(leadData) {
         this.saveLocal(leadData);
-        this.postWebhook(leadData);
-        this.showHandoffModal(leadData);
+        const result = await this.postWebhook(leadData);
+        this.showHandoffModal(leadData, result.ok);
+        return result;
       }
     };
 
@@ -2843,7 +2911,7 @@
     }
 
     if (contactsForm) {
-      contactsForm.onsubmit = (e) => {
+      contactsForm.onsubmit = async (e) => {
         e.preventDefault();
 
         // 1. Anti-bot honeypot trap
@@ -2899,9 +2967,9 @@
           if (originalText) originalText.textContent = isEn ? 'SENDING...' : 'ОТПРАВЛЯЕМ...';
         }
 
-        FocusLeadDispatcher.dispatch(payload);
+        const res = await FocusLeadDispatcher.dispatch(payload);
 
-        if (formSuccess) {
+        if (formSuccess && res && res.ok) {
           formSuccess.classList.add('is-visible');
         }
 
@@ -4278,7 +4346,7 @@
       });
 
       if (submitBtn) {
-        submitBtn.addEventListener('click', () => {
+        submitBtn.addEventListener('click', async () => {
           const contactVal = contactInput ? contactInput.value.trim() : '';
           const consentCheck = document.getElementById('arhConsent');
 
@@ -4317,19 +4385,29 @@
             rights: 'Бессрочные коммерческие права'
           };
 
-          FocusLeadDispatcher.dispatch(payload);
-
-          submitBtn.textContent = 'Смета отправлена!';
+          submitBtn.textContent = 'Отправляем...';
           submitBtn.disabled = true;
-          submitBtn.style.background = '#15803d';
-          submitBtn.style.color = '#ffffff';
-          setTimeout(() => {
-            submitBtn.textContent = 'Получить расчёт сметы';
+
+          const res = await FocusLeadDispatcher.dispatch(payload);
+
+          if (res && res.ok) {
+            submitBtn.textContent = 'Смета отправлена!';
+            submitBtn.style.background = '#15803d';
+            submitBtn.style.color = '#ffffff';
+            setTimeout(() => {
+              submitBtn.textContent = 'Получить расчёт сметы';
+              submitBtn.disabled = false;
+              submitBtn.style.background = '';
+              submitBtn.style.color = '';
+              if (contactInput) contactInput.value = '';
+            }, 4000);
+          } else {
+            submitBtn.textContent = 'Отправьте в мессенджер';
             submitBtn.disabled = false;
-            submitBtn.style.background = '';
-            submitBtn.style.color = '';
-            if (contactInput) contactInput.value = '';
-          }, 4000);
+            setTimeout(() => {
+              submitBtn.textContent = 'Получить расчёт сметы';
+            }, 4000);
+          }
         });
       }
 

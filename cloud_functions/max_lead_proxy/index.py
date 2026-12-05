@@ -23,27 +23,55 @@ def _cors_headers(origin: str) -> dict:
     }
 
 
+SERVICE_LABELS = {
+    "interiors": "Интерьеры",
+    "hotels": "Отели и ЖК",
+    "video": "Видеопродакшн",
+    "aerial": "Аэросъёмка",
+    "architecture": "Архитектура",
+    "commercial": "Коммерческая съёмка",
+    "portrait": "Деловой портрет",
+    "reportage": "Репортаж",
+    "3d": "3D-туры 360°",
+    "other": "Другое",
+}
+
+
 def _format_lead(data: dict) -> str:
     source = data.get("source", "contact")
-    if source == "configurator":
+    if source in ("configurator", "configurator_2packages"):
         lines = [
             "🔥 НОВАЯ ЗАЯВКА ИЗ КАЛЬКУЛЯТОРА (focus-photocompany.ru)",
             "",
             f"📞 Контакт: {data.get('contact', 'Не указан')}",
             f"🏢 Объект: {data.get('objectType', '-')}",
             f"📸 Объём: {data.get('frames', '-')} кадров",
-            f"📋 ТЗ: {data.get('tz', '-')}",
-            f"💳 Оплата: {data.get('payment', '-')}",
-            f"📄 Договор: {data.get('contract', '-')}",
-            f"✨ Ретушь: {data.get('retouch', '-')}",
         ]
+        if data.get("package"):
+            lines.append(f"💡 Пакет: {data.get('package')}")
+        if data.get("city"):
+            lines.append(f"📍 Локация: {data.get('city')}")
+        if data.get("estimate"):
+            lines.append(f"💰 Ориентир сметы: {data.get('estimate')}")
+        if data.get("tz"):
+            lines.append(f"📋 ТЗ: {data.get('tz')}")
+        if data.get("payment"):
+            lines.append(f"💳 Оплата: {data.get('payment')}")
+        if data.get("contract"):
+            lines.append(f"📄 Договор: {data.get('contract')}")
+        if data.get("rights"):
+            lines.append(f"⚖️ Права: {data.get('rights')}")
+        if data.get("retouch"):
+            lines.append(f"✨ Ретушь: {data.get('retouch')}")
     else:
+        raw_service = str(data.get("service") or "-")
+        service_label = SERVICE_LABELS.get(raw_service, raw_service)
         lines = [
             "🔥 НОВАЯ ЗАЯВКА С САЙТА (focus-photocompany.ru)",
             "",
             f"👤 Имя: {data.get('name', 'Клиент')}",
             f"📞 Контакт: {data.get('contact', 'Не указан')}",
-            f"🎯 Направление: {data.get('service', '-')}",
+            f"🎯 Направление: {service_label}",
         ]
         msg = (data.get("message") or "").strip()
         if msg:
