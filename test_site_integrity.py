@@ -366,9 +366,10 @@ class SiteIntegrityTest(unittest.TestCase):
 
         root = pathlib.Path(os.path.dirname(__file__))
 
-        # 1. CSS brace balance (prevents premature @media close breaking desktop footer)
+        # 1. CSS brace balance & no content-visibility on pinned #works section
         css = (root / 'style.css').read_text(encoding='utf-8')
         self.assertEqual(css.count('{'), css.count('}'), 'Unbalanced braces in style.css')
+        self.assertNotIn('#works,\n#clients', css, 'content-visibility on #works breaks GSAP pin')
 
         # 2. Index security, calculator payload, 152-FZ, no double hero download
         idx = (root / 'index.html').read_text(encoding='utf-8')

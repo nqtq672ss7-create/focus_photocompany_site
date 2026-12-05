@@ -7674,8 +7674,8 @@ html {
 
 
 /* ── MOBILE & DESKTOP RENDER PERFORMANCE (content-visibility for off-screen sections) ── */
-#services,
-#works,
+/* NOTE: #services and #works are excluded because #works uses GSAP ScrollTrigger pin:true (position:fixed),
+   which breaks when an ancestor has layout/paint containment from content-visibility:auto. */
 #clients,
 #reviews,
 #calculator,
