@@ -1,0 +1,80 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble clean public _site directory
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          for item in \
+            CNAME \
+            robots.txt \
+            sitemap.xml \
+            site.webmanifest \
+            index.html \
+            404.html \
+            cookies.html \
+            privacy.html \
+            terms.html \
+            projects.html \
+            video.html \
+            interyernaya-fotosemka-anapa.html \
+            fotosemka-oteley-anapa.html \
+            google8192371a9903b7b5.html \
+            yandex_2e66d3fde62c041b.html \
+            style.css \
+            legal.css \
+            projects.css \
+            video.css \
+            nav-mobile.js \
+            video.js \
+            apple-touch-icon.png \
+            favicon-16x16.png \
+            favicon-32x32.png \
+            favicon-48x48.png \
+            favicon.ico \
+            favicon.png \
+            favicon.svg \
+            assets \
+            projects \
+            video
+          do
+            if [ -e "$item" ]; then
+              cp -R "$item" _site/
+            fi
+          done
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
