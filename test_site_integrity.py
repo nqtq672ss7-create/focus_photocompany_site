@@ -178,8 +178,14 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertIn('tryPlayHero', html)
         
         # User requirement: clean contacts studio address without overflowing suffix
-        self.assertIn('contactsCard3Address: \'г. Анапа, Пионерский проспект, 47\'', html)
-        self.assertIn('contactsCard3Address: \'Anapa, Pionerskiy Prospekt 47\'', html)
+        self.assertIn(
+            "contactsCard3Address: 'г. Москва, ул. Нижегородская, 74; г. Анапа, Пионерский проспект, 47'",
+            html,
+        )
+        self.assertIn(
+            "contactsCard3Address: 'Moscow, Nizhegorodskaya St 74; Anapa, Pionerskiy Prospekt 47'",
+            html,
+        )
         
         # User requirement: non-blocking showcase media
         self.assertIn('preload="none"', html)
