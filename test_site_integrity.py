@@ -313,7 +313,14 @@ class SiteIntegrityTest(unittest.TestCase):
             'shato-andre': 21,
             'garantiya': 24,
             'corporate': 24,
+            'zenith-furshet': 25,
         }
+        # Newest projects must appear before older ones
+        self.assertLess(
+            projects_html.index('projects/zenith-furshet.html'),
+            projects_html.index('projects/more.html'),
+            'Newest project must appear at the top of projects.html',
+        )
         for slug, expected_count in expected_counts.items():
             self.assertIn(f'projects/{slug}.html', projects_html)
             page_path = os.path.join(root, 'projects', f'{slug}.html')
@@ -380,6 +387,7 @@ class SiteIntegrityTest(unittest.TestCase):
                 if '.git' in p.parts:
                     continue
                 txt = p.read_text(encoding='utf-8', errors='ignore')
+                self.assertNotIn('\x01', txt, f'Broken control char in {p}')
                 self.assertNotIn('fonts.googleapis.com', txt, f'External Google Fonts in {p}')
                 self.assertNotIn('fonts.gstatic.com', txt, f'External Google Fonts in {p}')
 
