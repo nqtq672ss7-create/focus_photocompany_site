@@ -6,6 +6,37 @@
   const titleEl = document.getElementById('vidModalTitle');
   const closeBtn = document.getElementById('vidModalClose');
 
+  // Guarantee hero background video autoplay on desktop & mobile Safari/Chrome
+  const heroVid = document.getElementById('vidHeroVideo');
+  if (heroVid) {
+    const isDesktop = window.innerWidth > 768;
+    const targetSrc = isDesktop
+      ? 'assets/video/showreel-hero-loop.mp4?v=20261207_2'
+      : 'assets/video/showreel-hero-loop-mobile.mp4?v=20261207_2';
+    if (!heroVid.getAttribute('src') || !heroVid.getAttribute('src').includes(targetSrc)) {
+      heroVid.src = targetSrc;
+      heroVid.load();
+    }
+    heroVid.muted = true;
+    heroVid.defaultMuted = true;
+    heroVid.playsInline = true;
+    heroVid.setAttribute('playsinline', '');
+    heroVid.setAttribute('webkit-playsinline', '');
+    const tryPlayHero = function () {
+      if (heroVid.paused) {
+        const p = heroVid.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    };
+    tryPlayHero();
+    heroVid.addEventListener('loadeddata', tryPlayHero, { once: true });
+    heroVid.addEventListener('canplay', tryPlayHero, { once: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) tryPlayHero();
+    });
+    window.addEventListener('touchstart', tryPlayHero, { once: true, passive: true });
+  }
+
   function openVideo(src, title) {
     if (!modal || !player) return;
     titleEl.textContent = title || 'Видеоролик ФОКУС';

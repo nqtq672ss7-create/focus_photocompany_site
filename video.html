@@ -19,6 +19,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/video/thumbs/showreel-hero-poster.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="style.css?v=20261204_perf1">
   <link rel="stylesheet" href="video.css?v=20261204_hd1080">
@@ -90,9 +91,7 @@
 
   <section class="vid-hero">
     <div class="vid-hero__media">
-      <video class="vid-hero__video" autoplay muted loop playsinline webkit-playsinline poster="assets/video/thumbs/showreel-main.webp">
-        <source src="assets/video/showreel-hero-loop.mp4" type="video/mp4">
-      </video>
+      <video class="vid-hero__video" id="vidHeroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/video/thumbs/showreel-hero-poster.webp"></video>
     </div>
     <div class="vid-hero__scrim" aria-hidden="true"></div>
     <div class="vid-container vid-hero__inner">
@@ -273,7 +272,7 @@
         <div class="yt-spotlight">
           <div>
             <span class="vid-eyebrow">YOUTUBE-ПРОЕКТ ПОД КЛЮЧ</span>
-            <h2 class="yt-spotlight__title">Видеоблог для застройщика «А У НАС В АНАПЕ»</h2>
+            <h2 class="yt-spotlight__title">Видеоблог для застройщика <span class="yt-spotlight__brand">«А&nbsp;У&nbsp;НАС В&nbsp;АНАПЕ»</span></h2>
             <p class="yt-spotlight__text">
               Медиапроект для популяризации Анапы и системного привлечения аудитории для девелопера. Полный цикл: сценарии, съёмка выпусков, монтаж и оформление канала.
             </p>
