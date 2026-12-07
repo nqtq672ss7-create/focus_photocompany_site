@@ -4107,6 +4107,25 @@ html {
   gap: 16px;
 }
 
+.footer-dev {
+  display: inline-block;
+  margin-left: 10px;
+  color: rgba(244, 241, 233, 0.45);
+}
+
+.footer-dev-link {
+  color: rgba(244, 241, 233, 0.65);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(244, 241, 233, 0.25);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-dev-link:hover {
+  color: var(--lime, #CAFF1C);
+  text-decoration-color: var(--lime, #CAFF1C);
+}
+
 .footer-top-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);

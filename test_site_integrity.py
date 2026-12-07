@@ -458,6 +458,7 @@ class SiteIntegrityTest(unittest.TestCase):
             self.assertTrue(blocks, f'Missing JSON-LD on {p}')
             for b in blocks:
                 json.loads(b)
+            self.assertIn('https://bypetrov.com', txt, f'Missing developer backlink on {p}')
 
 if __name__ == '__main__':
     unittest.main()
