@@ -32,6 +32,8 @@ jobs:
             CNAME \
             robots.txt \
             sitemap.xml \
+            llms.txt \
+            llms-full.txt \
             site.webmanifest \
             index.html \
             404.html \
