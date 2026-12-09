@@ -155,8 +155,8 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertNotIn('КАК МЫ РАБОТАЕМ:', html)
         self.assertIn('arhCity', html)
         
-        # FAQ section and FAQPage schema removed per user requirements
-        self.assertNotIn('FAQPage', html)
+        # Visual FAQ section removed, FAQPage JSON-LD enabled for GEO / AI Search
+        self.assertIn('FAQPage', html)
         self.assertNotIn('id="faq"', html)
         
         # Streamlined PillNav: 3 links + green signature CTA pill
@@ -459,6 +459,15 @@ class SiteIntegrityTest(unittest.TestCase):
             for b in blocks:
                 json.loads(b)
             self.assertIn('https://bypetrov.com', txt, f'Missing developer backlink on {p}')
+
+        # 7. GEO / AI-SEO readiness (llms.txt, llms-full.txt, AI bots in robots.txt, FAQPage)
+        self.assertTrue((root / 'llms.txt').exists(), 'llms.txt must exist')
+        self.assertTrue((root / 'llms-full.txt').exists(), 'llms-full.txt must exist')
+        robots_txt = (root / 'robots.txt').read_text(encoding='utf-8')
+        for bot in ('OAI-SearchBot', 'GPTBot', 'PerplexityBot', 'ClaudeBot'):
+            self.assertIn(bot, robots_txt)
+        self.assertIn('"@type": "FAQPage"', idx)
+        self.assertIn('llms.txt', idx)
 
 if __name__ == '__main__':
     unittest.main()

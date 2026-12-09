@@ -37,5 +37,28 @@ User-agent: YandexImages
 Allow: /assets/
 Allow: /
 
+# AI Search & Generative Engine Optimization (GEO) crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Structured AI company profile: https://focus-photocompany.ru/llms.txt
 Sitemap: https://focus-photocompany.ru/sitemap.xml
 Host: https://focus-photocompany.ru
