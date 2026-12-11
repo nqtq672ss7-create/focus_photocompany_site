@@ -343,7 +343,8 @@ a { color: inherit; text-decoration: none; }
 .hero__logo-wrap {
   width: min(760px, 60vw);
   max-width: 760px;
-  margin: auto 0;
+  aspect-ratio: 1400 / 935;
+  margin: clamp(16px, 4vh, 48px) 0 0;
 }
 .hero__logo-wrap--parallax {
   transform: none;
@@ -359,11 +360,13 @@ a { color: inherit; text-decoration: none; }
 /* ── HYBRID 2 HERO DECK (Viewfinder + Lime Monolith Split) ── */
 .hero-g2-wrap {
   width: min(1220px, calc(100% - 140px));
+  margin-top: auto;
   display: grid;
   grid-template-columns: 1.32fr 0.68fr;
   gap: 16px;
   align-items: stretch;
   text-align: left;
+  min-height: 188px;
 }
 
 .hero-g2-dark {
@@ -409,10 +412,10 @@ a { color: inherit; text-decoration: none; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px 22px;
+  gap: 8px 18px;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: rgba(246, 245, 240, 0.86);
 }
@@ -5165,7 +5168,7 @@ html {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.70);
 }
 
 .arh-status-pill {
@@ -5196,7 +5199,7 @@ html {
 }
 
 .arh-spec-row__name {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.72);
   flex-shrink: 0;
 }
 
@@ -5217,7 +5220,7 @@ html {
 .arh-blueprint-note {
   font-size: 12px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.70);
   margin: 0;
 }
 
@@ -5529,7 +5532,7 @@ html {
 
 .arh-package-hint {
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.70);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -7416,7 +7419,7 @@ html {
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(12, 13, 17, 0.56);
+  color: rgba(12, 13, 17, 0.74);
   margin-bottom: 8px;
 }
 
@@ -7689,7 +7692,7 @@ html {
 .rev23-role {
   display: block;
   font-size: 12px;
-  color: rgba(12, 13, 17, 0.58);
+  color: rgba(12, 13, 17, 0.74);
   margin-top: 2px;
 }
 
