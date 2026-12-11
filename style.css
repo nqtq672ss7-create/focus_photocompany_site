@@ -35,7 +35,7 @@ body {
   width: 100%;
   background-color: #000000;
   color: var(--ivory);
-  font-family: 'Manrope', Arial, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -744,7 +744,7 @@ html {
 }
 
 .ac-title {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(32px, 3.6vw, 52px);
   line-height: 0.98;
   font-weight: 800;
@@ -1017,7 +1017,7 @@ html {
 
 .srv-title {
   margin: 0;
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(32px, 3.8vw, 54px);
   font-weight: 800;
   line-height: 1.06;
@@ -1910,7 +1910,7 @@ html {
 }
 
 .works-sc-title {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(30px, 3.6vw, 48px);
   font-weight: 800;
   margin: 0;
@@ -2369,7 +2369,7 @@ html {
 
 .reviews-title {
   margin: 0 0 14px;
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(30px, 3.6vw, 50px);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -3332,7 +3332,7 @@ html {
 }
 
 .contacts-section--lime .contacts-title {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(32px, 3.8vw, 54px);
   font-weight: 800;
   line-height: 1.06;
@@ -3462,13 +3462,13 @@ html {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(244, 241, 233, 0.55);
+  color: rgba(244, 241, 233, 0.72);
 }
 
 .contact-pill__sub {
   font-size: 11px;
   font-weight: 600;
-  color: rgba(244, 241, 233, 0.45);
+  color: rgba(244, 241, 233, 0.74);
 }
 
 .contact-pill__online {
@@ -4120,7 +4120,7 @@ html {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(244, 241, 233, 0.4);
+  color: rgba(244, 241, 233, 0.70);
 }
 
 .footer-col__info-val {
@@ -4186,7 +4186,7 @@ html {
 }
 
 .footer-legal-link {
-  color: rgba(244, 241, 233, 0.5);
+  color: rgba(244, 241, 233, 0.72);
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -4200,7 +4200,7 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: rgba(244, 241, 233, 0.45);
+  color: rgba(244, 241, 233, 0.70);
   font-size: 11px;
 }
 
@@ -4219,7 +4219,7 @@ html {
   align-items: center;
   padding-top: 24px;
   font-size: 12px;
-  color: rgba(244, 241, 233, 0.4);
+  color: rgba(244, 241, 233, 0.68);
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -4227,14 +4227,14 @@ html {
 .footer-dev {
   display: inline-block;
   margin-left: 10px;
-  color: rgba(244, 241, 233, 0.45);
+  color: rgba(244, 241, 233, 0.70);
 }
 
 .footer-dev-link {
-  color: rgba(244, 241, 233, 0.65);
+  color: rgba(244, 241, 233, 0.85);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(244, 241, 233, 0.25);
+  text-decoration-color: rgba(244, 241, 233, 0.35);
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
@@ -4815,7 +4815,8 @@ html {
   .hero__logo-wrap--parallax {
     width: min(80vw, 290px);
     max-width: 290px;
-    margin: auto;
+    aspect-ratio: 1400 / 935;
+    margin: 24px auto 0;
     transform: none !important;
     transition: none !important;
     will-change: auto;
@@ -4851,9 +4852,9 @@ html {
   }
   .hero__strip {
     display: flex !important;
-    gap: 6px 14px;
+    gap: 6px 10px;
     padding-top: 10px;
-    font-size: 11.5px;
+    font-size: 11px;
     justify-content: flex-start;
   }
   .hero-g2-lime {
@@ -5114,7 +5115,7 @@ html {
 }
 
 .arh-calc-title {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(32px, 3.8vw, 54px);
   font-weight: 800;
   line-height: 1.06;
@@ -5352,7 +5353,7 @@ html {
 
 .arh-form-hint {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.44);
+  color: rgba(255, 255, 255, 0.70);
   margin: 0 0 16px 0;
   line-height: 1.5;
 }
@@ -6288,7 +6289,7 @@ html {
 }
 
 .faq-title {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(32px, 3.8vw, 54px);
   font-weight: 800;
   line-height: 1.06;
@@ -6355,7 +6356,7 @@ html {
 }
 
 .faq-question {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(15.5px, 1.15vw, 17.5px);
   font-weight: 700;
   line-height: 1.35;
@@ -6562,7 +6563,7 @@ html {
 }
 
 .lead-handoff-title {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(22px, 2.5vw, 26px);
   font-weight: 800;
   line-height: 1.2;
@@ -6603,7 +6604,7 @@ html {
   width: 100%;
   padding: 15px 20px;
   border-radius: 12px;
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -7421,7 +7422,7 @@ html {
 
 .clients-title {
   margin: 0;
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(26px, 3.2vw, 40px);
   font-weight: 800;
   letter-spacing: -0.025em;

@@ -51,7 +51,10 @@
   <!-- WEB APP MANIFEST & FAVICONS (Google & Yandex Search Results Compliant) -->
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" href="assets/focus-lobby.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/focus-hero-logo.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/focus-hero-logo-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/focus-hero-logo.webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -374,8 +377,9 @@
       <div class="hero__logo-wrap hero__logo-wrap--parallax">
         <h1 class="hero__heading">
           <picture>
+            <source media="(max-width: 768px)" srcset="assets/focus-hero-logo-mobile.webp" type="image/webp">
             <source srcset="assets/focus-hero-logo.webp" type="image/webp">
-            <img class="hero__logo" src="assets/focus-hero-logo.webp" alt="ФОКУС - профессиональная фотосъёмка и видеопродакшн" width="2400" height="1602" fetchpriority="high" decoding="async" loading="eager">
+            <img class="hero__logo" src="assets/focus-hero-logo.webp" alt="ФОКУС - профессиональная фотосъёмка и видеопродакшн" width="1400" height="935" fetchpriority="high" decoding="async" loading="eager">
           </picture>
           <span class="sr-only">ФОКУС - создаём визуальный образ вашего бизнеса: профессиональная фотосъёмка и видеопродакшн для отелей, курортов и коммерческих пространств в Москве, Анапе и по всей России</span>
         </h1>
@@ -470,13 +474,13 @@
         </div>
 
         <div class="ac-bento-tall">
-          <img id="aboutStageImg" src="assets/about-main.webp" alt="Интерьерные и архитектурные кадры ФОКУС" loading="lazy" decoding="async" width="900" height="1200">
+          <img id="aboutStageImg" src="assets/about-main.webp" alt="Интерьерные и архитектурные кадры ФОКУС" loading="lazy" decoding="async" width="840" height="1120">
           <div class="ac-bento-label" id="aboutStageLabel">Интерьерные и архитектурные кадры</div>
         </div>
 
         <div class="ac-bento-stack">
           <div class="ac-bento-mini">
-            <img src="assets/projects/shato-andre/cover.webp" alt="Архитектура и винодельня Шато Андре" loading="lazy" decoding="async" width="800" height="600">
+            <img src="assets/projects/shato-andre/cover.webp" alt="Архитектура и винодельня Шато Андре" loading="lazy" decoding="async" width="960" height="639">
           </div>
           <a href="#works" class="ac-bento-lime">
             <span class="ac-bento-lime__title">Сильный визуал, который продаёт объект</span>
@@ -507,7 +511,7 @@
       <div class="srv-grid">
 
         <article class="srv8-card srv8-card--wide">
-          <img class="srv8-card__img" src="assets/about-card-1.webp" alt="Интерьерная съёмка ФОКУС" loading="lazy" decoding="async">
+          <img class="srv8-card__img" src="assets/about-card-1.webp" alt="Интерьерная съёмка ФОКУС" width="720" height="900" loading="lazy" decoding="async">
           <div class="srv8-card__scrim" aria-hidden="true"></div>
           <div class="srv8-card__body">
             <div class="srv8-card__head">
@@ -528,7 +532,7 @@
         </article>
 
         <article class="srv8-card srv8-card--tall">
-          <img class="srv8-card__img" src="assets/hotel-guest-15.webp" alt="Отели: Гости и Lifestyle съёмка ФОКУС" loading="lazy" decoding="async">
+          <img class="srv8-card__img" src="assets/hotel-guest-15.webp" alt="Отели: Гости и Lifestyle съёмка ФОКУС" width="1280" height="852" loading="lazy" decoding="async">
           <div class="srv8-card__scrim" aria-hidden="true"></div>
           <div class="srv8-card__body">
             <div class="srv8-card__head">
@@ -549,7 +553,7 @@
         </article>
 
         <article class="srv8-card srv8-card--tall">
-          <img class="srv8-card__img" src="assets/video-rig.webp" alt="Видеопродакшн ФОКУС" loading="lazy" decoding="async">
+          <img class="srv8-card__img" src="assets/video-rig.webp" alt="Видеопродакшн ФОКУС" width="1024" height="540" loading="lazy" decoding="async">
           <div class="srv8-card__scrim" aria-hidden="true"></div>
           <div class="srv8-card__body">
             <div class="srv8-card__head">
@@ -570,7 +574,7 @@
         </article>
 
         <article class="srv8-card srv8-card--wide">
-          <img class="srv8-card__img" src="assets/event-05.webp" alt="Коммерческие пространства ФОКУС" loading="lazy" decoding="async">
+          <img class="srv8-card__img" src="assets/event-05.webp" alt="Коммерческие пространства ФОКУС" width="720" height="916" loading="lazy" decoding="async">
           <div class="srv8-card__scrim" aria-hidden="true"></div>
           <div class="srv8-card__body">
             <div class="srv8-card__head">
@@ -707,7 +711,7 @@
                     <img src="assets/avatars/avatar_square_3.webp" alt="Сергей Павлов" class="rev23-avatar" id="rev23Avatar" loading="lazy" decoding="async">
                     <div class="rev23-mono" id="rev23Mono" style="display:none;"></div>
                     <div>
-                      <h4 class="rev23-name" id="rev23Name">Сергей Павлов</h4>
+                      <h3 class="rev23-name" id="rev23Name">Сергей Павлов</h3>
                       <span class="rev23-role" id="rev23Role">Бутик-отель «Морской Бриз», Витязево</span>
                     </div>
                   </div>
@@ -724,7 +728,7 @@
                 <div class="rev23-card__head">
                   <div class="rev23-author">
                     <img src="assets/avatars/avatar_square_3.webp" alt="Сергей Павлов" class="rev23-avatar" loading="lazy" decoding="async">
-                    <div><h4 class="rev23-name">Сергей Павлов</h4><span class="rev23-role">Бутик-отель «Морской Бриз», Витязево</span></div>
+                    <div><h3 class="rev23-name">Сергей Павлов</h3><span class="rev23-role">Бутик-отель «Морской Бриз», Витязево</span></div>
                   </div>
                   <span class="rev23-cat">Отели &amp; HoReCa</span>
                 </div>
@@ -735,7 +739,7 @@
                 <div class="rev23-card__head">
                   <div class="rev23-author">
                     <img src="assets/avatars/avatar_square_4.webp" alt="Артём Воронов" class="rev23-avatar" loading="lazy" decoding="async">
-                    <div><h4 class="rev23-name">Артём Воронов</h4><span class="rev23-role">Кафе-бар «Черноморский», Анапа</span></div>
+                    <div><h3 class="rev23-name">Артём Воронов</h3><span class="rev23-role">Кафе-бар «Черноморский», Анапа</span></div>
                   </div>
                   <button type="button" class="rev23-voice-btn" data-audio="assets/audio/artem_review.mp3" aria-label="Прослушать голосовой отзыв Артёма Воронова">
                     <svg class="rev23-voice-btn__icon--play" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
@@ -750,7 +754,7 @@
                 <div class="rev23-card__head">
                   <div class="rev23-author">
                     <img src="assets/avatars/avatar_square_8.webp" alt="Ольга Нестерова" class="rev23-avatar" loading="lazy" decoding="async">
-                    <div><h4 class="rev23-name">Ольга Нестерова</h4><span class="rev23-role">Студия Nesterova Arch, Новороссийск</span></div>
+                    <div><h3 class="rev23-name">Ольга Нестерова</h3><span class="rev23-role">Студия Nesterova Arch, Новороссийск</span></div>
                   </div>
                   <span class="rev23-cat">Интерьеры</span>
                 </div>
@@ -761,7 +765,7 @@
                 <div class="rev23-card__head">
                   <div class="rev23-author">
                     <div class="rev23-mono" aria-hidden="true">ДМ</div>
-                    <div><h4 class="rev23-name">Дарья Морозова</h4><span class="rev23-role">Мастерская керамики «Terra», Краснодар</span></div>
+                    <div><h3 class="rev23-name">Дарья Морозова</h3><span class="rev23-role">Мастерская керамики «Terra», Краснодар</span></div>
                   </div>
                   <span class="rev23-cat">Предметная</span>
                 </div>
@@ -772,7 +776,7 @@
                 <div class="rev23-card__head">
                   <div class="rev23-author">
                     <div class="rev23-mono" aria-hidden="true">ИМ</div>
-                    <div><h4 class="rev23-name">Игорь Мельников</h4><span class="rev23-role">Марина «Лагуна», Большой Утриш</span></div>
+                    <div><h3 class="rev23-name">Игорь Мельников</h3><span class="rev23-role">Марина «Лагуна», Большой Утриш</span></div>
                   </div>
                   <span class="rev23-cat">Отели &amp; Lifestyle</span>
                 </div>
@@ -783,7 +787,7 @@
                 <div class="rev23-card__head">
                   <div class="rev23-author">
                     <div class="rev23-mono" aria-hidden="true">МЛ</div>
-                    <div><h4 class="rev23-name">Максим Лебедев</h4><span class="rev23-role">ЖК «Белый Берег», Анапа</span></div>
+                    <div><h3 class="rev23-name">Максим Лебедев</h3><span class="rev23-role">ЖК «Белый Берег», Анапа</span></div>
                   </div>
                   <span class="rev23-cat">Девелопмент</span>
                 </div>
@@ -1276,7 +1280,7 @@
           <a href="#hero" class="footer-brand__logo-wrap" aria-label="ФОКУС — на главную">
             <picture>
               <source srcset="assets/logo-focus.webp" type="image/webp">
-              <img src="assets/logo-focus.png" alt="ФОКУС фотокомпания" class="footer-brand__logo" loading="lazy" decoding="async">
+              <img src="assets/logo-focus.webp" alt="ФОКУС фотокомпания" class="footer-brand__logo" width="420" height="213" loading="lazy" decoding="async">
             </picture>
           </a>
           <p class="footer-brand__desc" data-i18n="footerBrandDesc">
@@ -4882,8 +4886,7 @@
 
       function restartBar() {
         bar.classList.remove('is-running');
-        void bar.offsetWidth;
-        bar.classList.add('is-running');
+        requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('is-running')));
       }
 
       function scheduleNext() {
