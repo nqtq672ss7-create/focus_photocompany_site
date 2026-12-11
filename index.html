@@ -370,7 +370,7 @@
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
 
-    <section class="hero__content">
+    <section class="hero__content hero__content--bento">
       <div class="hero__logo-wrap hero__logo-wrap--parallax">
         <h1 class="hero__heading">
           <picture>
@@ -380,31 +380,37 @@
           <span class="sr-only">ФОКУС — интерьерная фотокомпания в Анапе: фотосъёмка отелей, вилл и коммерческих пространств</span>
         </h1>
       </div>
-      <p class="hero__tagline">
-        <span data-i18n="tagline1">СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ</span><br>
-        <span class="hero__tagline-accent" data-i18n="tagline2">ВАШЕГО БИЗНЕСА.</span>
-      </p>
-      <div class="hero__divider" aria-hidden="true"></div>
-      <p class="hero__subline" data-i18n="heroSubline">
-        Профессиональная фотосъёмка и видеопродакшн для отелей, курортов и коммерческих пространств.
-      </p>
-      <div class="hero__strip" aria-label="Ключевые направления">
-        <span data-i18n="heroDir1">Интерьерная фотография</span>
-        <span data-i18n="heroDir2">Архитектура</span>
-        <span data-i18n="heroDir3">Гостевой фотосервис</span>
-        <span data-i18n="heroDir4">Видеопродакшн</span>
-        <span data-i18n="heroDir5">Мероприятия</span>
-      </div>
-      <div class="hero__actions">
-        <a href="#contacts" class="contact-button">
-          <span class="contact-button__dot"></span>
-          <span data-i18n="heroDiscuss">ОБСУДИТЬ ПРОЕКТ</span>
-        </a>
-        <a href="#works" class="works-button">
-          <span data-i18n="worksCta">НАШИ РАБОТЫ</span>
-          <span class="works-button__arrow" aria-hidden="true">→</span>
-          <span class="btn-underline" aria-hidden="true"></span>
-        </a>
+
+      <div class="hero-g2-wrap">
+        <div class="hero-g2-dark">
+          <span class="hero-vf-corner hero-vf-corner--tl" aria-hidden="true"></span>
+          <span class="hero-vf-corner hero-vf-corner--tr" aria-hidden="true"></span>
+          <span class="hero-vf-corner hero-vf-corner--bl" aria-hidden="true"></span>
+          <span class="hero-vf-corner hero-vf-corner--br" aria-hidden="true"></span>
+
+          <p class="hero__tagline">
+            <span data-i18n="tagline1">СОЗДАЁМ ВИЗУАЛЬНЫЙ ОБРАЗ</span><br>
+            <span class="hero__tagline-accent" data-i18n="tagline2">ВАШЕГО БИЗНЕСА.</span>
+          </p>
+
+          <div class="hero__strip" aria-label="Ключевые направления">
+            <span data-i18n="heroDir1">Интерьерная фотография</span>
+            <span data-i18n="heroDir2">Архитектура</span>
+            <span data-i18n="heroDir3">Гостевой фотосервис</span>
+            <span data-i18n="heroDir4">Видеопродакшн</span>
+            <span data-i18n="heroDir5">Мероприятия</span>
+          </div>
+        </div>
+
+        <div class="hero-g2-lime">
+          <p class="hero__subline" data-i18n="heroSubline">
+            Профессиональная фотосъёмка и видеопродакшн для отелей, курортов и коммерческих пространств.
+          </p>
+          <div class="hero-g2-btns">
+            <a href="#contacts" class="hero-g2-btn-dark" data-i18n="heroDiscuss">ОБСУДИТЬ ПРОЕКТ</a>
+            <a href="#works" class="hero-g2-btn-outline" data-i18n="worksCta">НАШИ РАБОТЫ</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -4697,7 +4703,7 @@
        ══════════════════════════════════════════════════════════ */
     (function initCursorGlowButtons() {
       const glowButtons = document.querySelectorAll(
-        '.contact-button, .works-button, .nav-panel__cta, .srv-btn, .srv-consult-btn, .arh-submit-btn, .form-submit-btn, .arh-tg-card-btn'
+        '.contact-button, .works-button, .hero-g2-btn-dark, .hero-g2-btn-outline, .nav-panel__cta, .srv-btn, .srv-consult-btn, .arh-submit-btn, .form-submit-btn, .arh-tg-card-btn'
       );
 
       glowButtons.forEach((btn) => {
