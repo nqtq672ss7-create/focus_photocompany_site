@@ -411,71 +411,73 @@
   </main>
 
   <section id="about" class="about-clean" aria-labelledby="about-title">
-    <div class="ac-grid">
-      
-      <div class="ac-copy">
-        <div class="ac-head">
+    <div class="ac-bento-wrap">
+      <div class="ac-bento-top about-anim" data-delay="80">
+        <div class="ac-bento-head">
           <span class="ac-badge" data-i18n="aboutEyebrow">О КОМПАНИИ</span>
           <h2 class="ac-title" id="about-title" aria-label="ФОКУС - визуальный партнёр вашего бизнеса.">
-            <span class="ac-title__row">
-              <span class="ac-word ac-word--1" data-i18n="aboutTitle1Word">ФОКУС -</span>
-            </span>
-            <span class="ac-title__row">
-              <span class="ac-word ac-word--2" data-i18n="aboutTitle1Rest">ВИЗУАЛЬНЫЙ</span>
-            </span>
-            <span class="ac-title__row">
-              <span class="ac-word ac-word--3">
-                <span class="ac-title-lime" data-i18n="aboutTitle2Word">ПАРТНЁР</span>
-              </span>
-            </span>
-            <span class="ac-title__row">
-              <span class="ac-word ac-word--4" data-i18n="aboutTitle2Rest">ВАШЕГО БИЗНЕСА.</span>
-            </span>
+            <span class="ac-word ac-word--1" data-i18n="aboutTitle1Word">ФОКУС -</span>
+            <span class="ac-word ac-word--2" data-i18n="aboutTitle1Rest">ВИЗУАЛЬНЫЙ</span>
+            <span class="ac-word ac-word--3" data-i18n="aboutTitle2Word">ПАРТНЁР</span>
+            <span class="ac-word ac-word--4" data-i18n="aboutTitle2Rest">ВАШЕГО БИЗНЕСА.</span>
           </h2>
         </div>
-
-        <ul class="ac-list about-anim" data-delay="250">
-          <li class="ac-list__item">
-            <span class="ac-list__name" data-i18n="aboutStat1">Интерьерная съёмка</span>
-            <span class="ac-list__tag" data-i18n="aboutStatSub1">Отели и пространства</span>
-          </li>
-          <li class="ac-list__item">
-            <span class="ac-list__name" data-i18n="aboutStat2">Отели и курорты</span>
-            <span class="ac-list__tag" data-i18n="aboutStatSub2">Гостевой фотосервис</span>
-          </li>
-          <li class="ac-list__item">
-            <span class="ac-list__name" data-i18n="aboutStat3">Видеопродакшн</span>
-            <span class="ac-list__tag" data-i18n="aboutStatSub3">Рекламные ролики</span>
-          </li>
-          <li class="ac-list__item">
-            <span class="ac-list__name" data-i18n="aboutStat4">Мероприятия</span>
-            <span class="ac-list__tag" data-i18n="aboutStatSub4">Бизнес и репортаж</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="ac-stage">
-        <div class="ac-manifesto">
-          <p class="ac-lead about-anim" data-delay="150" data-i18n="aboutLeadTitle">
+        <div class="ac-bento-manifesto">
+          <p class="ac-lead" data-i18n="aboutLeadTitle">
             От фотографии до комплексного визуального сопровождения.
           </p>
-          <div class="ac-manifesto-cols">
-            <p class="ac-text about-anim" data-delay="180">
-              <strong data-i18n="aboutBrand">ФОКУС</strong> <span data-i18n="aboutLeadRest">- продакшн-компания, специализирующаяся на создании профессионального визуального контента.</span>
-            </p>
-            <p class="ac-text about-anim" data-delay="220" data-i18n="aboutText">
-              Объединяем фотографию, видеопроизводство и маркетинговые решения, помогая отелям, курортам и бизнесу формировать сильный визуальный образ.
-            </p>
-          </div>
-        </div>
-
-        <div class="ac-visual">
-          <video class="ac-video" muted loop playsinline preload="none">
-            <source src="assets/bg-video.mp4" type="video/mp4">
-          </video>
+          <p class="ac-text">
+            <strong data-i18n="aboutBrand">ФОКУС</strong> <span data-i18n="aboutLeadRest">- продакшн-компания, специализирующаяся на создании профессионального визуального контента.</span> <span data-i18n="aboutText">Объединяем фотографию, видеопроизводство и маркетинговые решения, помогая отелям, курортам и бизнесу формировать сильный визуальный образ.</span>
+          </p>
         </div>
       </div>
 
+      <div class="ac-bento-grid about-anim" data-delay="160">
+        <div class="ac-bento-menu">
+          <span class="ac-bento-menu__head">Ключевые направления</span>
+          <ul class="ac-list" role="tablist" aria-label="Ключевые направления ФОКУС">
+            <li class="ac-list__item is-active" role="tab" tabindex="0" aria-selected="true"
+                data-about-img="assets/about-main.webp"
+                data-about-label="Интерьерные и архитектурные кадры">
+              <span class="ac-list__name" data-i18n="aboutStat1">Интерьерная съёмка</span>
+              <span class="ac-list__tag" data-i18n="aboutStatSub1">Отели и пространства</span>
+            </li>
+            <li class="ac-list__item" role="tab" tabindex="0" aria-selected="false"
+                data-about-img="assets/about-card-2.webp"
+                data-about-label="Курортные отели и общественные пространства">
+              <span class="ac-list__name" data-i18n="aboutStat2">Отели и курорты</span>
+              <span class="ac-list__tag" data-i18n="aboutStatSub2">Гостевой фотосервис</span>
+            </li>
+            <li class="ac-list__item" role="tab" tabindex="0" aria-selected="false"
+                data-about-img="assets/projects/more/cover.webp"
+                data-about-label="Рекламные ролики и аэросъёмка">
+              <span class="ac-list__name" data-i18n="aboutStat3">Видеопродакшн</span>
+              <span class="ac-list__tag" data-i18n="aboutStatSub3">Рекламные ролики</span>
+            </li>
+            <li class="ac-list__item" role="tab" tabindex="0" aria-selected="false"
+                data-about-img="assets/projects/zenith-furshet/cover.webp"
+                data-about-label="Деловые мероприятия и репортаж">
+              <span class="ac-list__name" data-i18n="aboutStat4">Мероприятия</span>
+              <span class="ac-list__tag" data-i18n="aboutStatSub4">Бизнес и репортаж</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ac-bento-tall">
+          <img id="aboutStageImg" src="assets/about-main.webp" alt="Интерьерные и архитектурные кадры ФОКУС" loading="lazy" decoding="async" width="900" height="1200">
+          <div class="ac-bento-label" id="aboutStageLabel">Интерьерные и архитектурные кадры</div>
+        </div>
+
+        <div class="ac-bento-stack">
+          <div class="ac-bento-mini">
+            <img src="assets/projects/shato-andre/cover.webp" alt="Архитектура и винодельня Шато Андре" loading="lazy" decoding="async" width="800" height="600">
+          </div>
+          <a href="#works" class="ac-bento-lime">
+            <span class="ac-bento-lime__title">Сильный визуал, который продаёт объект</span>
+            <span class="ac-bento-lime__sub">Фото, видео, 3D-туры и аэросъёмка под ключ</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2218,7 +2220,45 @@
     const aboutSection = document.getElementById('about');
     const word1 = document.querySelector('.ac-word--1');
     const word2 = document.querySelector('.ac-word--2');
-    const word3 = document.querySelector('.ac-title-lime');
+    const word3 = document.querySelector('.ac-word--3');
+
+    // ── About Bento Interactive Showcase ──────────────────────────────────
+    (function initAboutBento() {
+      const items = document.querySelectorAll('.ac-bento-menu .ac-list__item');
+      const stageImg = document.getElementById('aboutStageImg');
+      const stageLabel = document.getElementById('aboutStageLabel');
+      if (!items.length || !stageImg || !stageLabel) return;
+
+      const activate = (item) => {
+        const src = item.getAttribute('data-about-img');
+        const label = item.getAttribute('data-about-label');
+        if (!src) return;
+        items.forEach((el) => {
+          el.classList.remove('is-active');
+          el.setAttribute('aria-selected', 'false');
+        });
+        item.classList.add('is-active');
+        item.setAttribute('aria-selected', 'true');
+        if (stageImg.getAttribute('src') !== src) {
+          stageImg.style.opacity = '0.72';
+          stageImg.setAttribute('src', src);
+          stageImg.onload = () => { stageImg.style.opacity = '1'; };
+          setTimeout(() => { stageImg.style.opacity = '1'; }, 180);
+        }
+        if (label) stageLabel.textContent = label;
+      };
+
+      items.forEach((item) => {
+        item.addEventListener('mouseenter', () => activate(item));
+        item.addEventListener('click', () => activate(item));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate(item);
+          }
+        });
+      });
+    })();
     const word4 = document.querySelector('.ac-word--4');
 
     const worksSection = document.getElementById('works');

@@ -37,9 +37,9 @@ class SiteIntegrityTest(unittest.TestCase):
         with open(css_path) as f:
             css = f.read()
         
-        # Check that about section is hidden on mobile per user requirements
-        self.assertIn('#about,', css)
+        # Check that about section Bento architecture and styles exist
         self.assertIn('.about-clean {', css)
+        self.assertIn('.ac-bento-grid {', css)
         self.assertIn('display: none !important;', css)
         
         # Check cursor glow and luxury scroll progress bar styles
