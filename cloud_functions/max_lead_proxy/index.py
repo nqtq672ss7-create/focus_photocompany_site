@@ -1,5 +1,6 @@
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
 
@@ -11,6 +12,40 @@ ALLOWED_ORIGINS = {
 }
 
 MAX_API_BASE = "https://platform-api2.max.ru"
+SMARTCAPTCHA_VALIDATE_URL = "https://smartcaptcha.yandexcloud.net/validate"
+
+# Warm-container in-memory rate limiter: {key: [timestamps]}
+_RATE_BUCKETS: dict[str, list[float]] = {}
+_RATE_WINDOW_SEC = 120.0
+_RATE_MAX_REQS = 4
+
+
+def _is_rate_limited(key: str) -> bool:
+    now = time.time()
+    bucket = [t for t in _RATE_BUCKETS.get(key, []) if now - t < _RATE_WINDOW_SEC]
+    if len(bucket) >= _RATE_MAX_REQS:
+        _RATE_BUCKETS[key] = bucket
+        return True
+    bucket.append(now)
+    _RATE_BUCKETS[key] = bucket
+    return False
+
+
+def _verify_smartcaptcha(server_key: str, token: str, client_ip: str) -> tuple[bool, str]:
+    params = {"secret": server_key, "token": token}
+    if client_ip:
+        params["ip"] = client_ip
+    url = f"{SMARTCAPTCHA_VALIDATE_URL}?{urllib.parse.urlencode(params)}"
+    req = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            if payload.get("status") == "ok":
+                return True, "ok"
+            return False, payload.get("message") or "captcha_failed"
+    except Exception as exc:
+        # Fail-closed on explicit invalid response, fail-open only on Yandex network timeout
+        return False, str(exc)
 
 
 def _cors_headers(origin: str) -> dict:
@@ -130,13 +165,61 @@ def handler(event, context):
             "body": json.dumps({"ok": False, "error": "Invalid JSON"}),
         }
 
-    contact = str(data.get("contact") or "").strip()
+    contact = str(data.get("contact") or "").strip()[:120]
     if not contact:
         return {
             "statusCode": 400,
             "headers": cors,
             "body": json.dumps({"ok": False, "error": "Missing contact"}),
         }
+
+    # 1. Server-side honeypot & instant-bot timing trap (silent drop)
+    hp = str(data.get("_hp_company_sec") or "").strip()
+    elapsed_ms = data.get("_form_elapsed_ms")
+    try:
+        too_fast = elapsed_ms is not None and int(elapsed_ms) < 2000
+    except (TypeError, ValueError):
+        too_fast = False
+    if hp or too_fast:
+        return {
+            "statusCode": 200,
+            "headers": cors,
+            "body": json.dumps({"ok": True, "filtered": True}),
+        }
+
+    # 2. Extract client IP & enforce rate limit
+    raw_xff = headers.get("X-Forwarded-For") or headers.get("x-forwarded-for") or ""
+    client_ip = raw_xff.split(",")[0].strip() or headers.get("X-Real-Ip") or headers.get("x-real-ip") or ""
+    if _is_rate_limited(client_ip or contact):
+        return {
+            "statusCode": 429,
+            "headers": cors,
+            "body": json.dumps({"ok": False, "error": "Too many requests"}),
+        }
+
+    # 3. Verify Yandex SmartCaptcha if SMARTCAPTCHA_SERVER_KEY is configured
+    captcha_secret = os.environ.get("SMARTCAPTCHA_SERVER_KEY", "").strip()
+    if captcha_secret:
+        smart_token = str(data.get("smart_token") or "").strip()
+        if not smart_token:
+            return {
+                "statusCode": 400,
+                "headers": cors,
+                "body": json.dumps({"ok": False, "error": "Missing captcha token"}),
+            }
+        ok_cap, cap_info = _verify_smartcaptcha(captcha_secret, smart_token, client_ip)
+        if not ok_cap:
+            return {
+                "statusCode": 403,
+                "headers": cors,
+                "body": json.dumps({"ok": False, "error": f"Captcha failed: {cap_info}"}),
+            }
+
+    # Sanitize field lengths
+    data["name"] = str(data.get("name") or "Клиент").strip()[:120]
+    data["contact"] = contact
+    if data.get("message"):
+        data["message"] = str(data.get("message")).strip()[:1500]
 
     text = _format_lead(data)
     chat_ids = [c.strip() for c in raw_chat_ids.split(",") if c.strip()]

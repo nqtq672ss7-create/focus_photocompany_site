@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow public Yandex SmartCaptcha client sitekey (ysc1_*) in frontend HTML"
+regexes = [
+  '''ysc1_i7qcInm1SaJlfykgPgpLZqhV6DeARDXxIl6gW53341adccd7'''
+]

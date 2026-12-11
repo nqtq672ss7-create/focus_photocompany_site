@@ -381,7 +381,7 @@ class SiteIntegrityTest(unittest.TestCase):
         idx = (root / 'index.html').read_text(encoding='utf-8')
         self.assertNotIn('specsBox.innerHTML', idx, 'XSS risk: specsBox must use safe DOM nodes')
         self.assertIn("data.source === 'configurator_2packages'", idx)
-        self.assertIn('await this.postWebhook(leadData)', idx)
+        self.assertIn('await this.postWebhook(enriched)', idx)
         self.assertIn('if (!resp.ok)', idx)
         self.assertNotRegex(idx, r'id="arhConsent"[^>]*checked')
         self.assertNotRegex(idx, r'id="formConsent"[^>]*checked')
@@ -468,6 +468,52 @@ class SiteIntegrityTest(unittest.TestCase):
             self.assertIn(bot, robots_txt)
         self.assertIn('"@type": "FAQPage"', idx)
         self.assertIn('llms.txt', idx)
+
+        # 8. Anti-spam & Yandex SmartCaptcha client + server checks
+        self.assertIn('smartcaptcha.yandexcloud.net/captcha.js', idx)
+        self.assertIn('arhHoneypot', idx)
+        self.assertIn('getSmartCaptchaToken', idx)
+        # Honeypot & instant bot timing trap in Cloud Function handler
+        hp_res = mod.handler(
+            {
+                'httpMethod': 'POST',
+                'headers': {'Origin': 'https://focus-photocompany.ru'},
+                'body': json.dumps({
+                    'contact': '+79990001122',
+                    '_hp_company_sec': 'bot-filled',
+                }),
+            },
+            None,
+        )
+        os.environ.setdefault('MAX_BOT_TOKEN', 'dummy')
+        os.environ.setdefault('MAX_CHAT_IDS', '123')
+        hp_res = mod.handler(
+            {
+                'httpMethod': 'POST',
+                'headers': {'Origin': 'https://focus-photocompany.ru'},
+                'body': json.dumps({
+                    'contact': '+79990001122',
+                    '_hp_company_sec': 'bot-filled',
+                }),
+            },
+            None,
+        )
+        self.assertEqual(hp_res['statusCode'], 200)
+        self.assertTrue(json.loads(hp_res['body']).get('filtered'))
+
+        fast_res = mod.handler(
+            {
+                'httpMethod': 'POST',
+                'headers': {'Origin': 'https://focus-photocompany.ru'},
+                'body': json.dumps({
+                    'contact': '+79990001122',
+                    '_form_elapsed_ms': 350,
+                }),
+            },
+            None,
+        )
+        self.assertEqual(fast_res['statusCode'], 200)
+        self.assertTrue(json.loads(fast_res['body']).get('filtered'))
 
 if __name__ == '__main__':
     unittest.main()
