@@ -1,6 +1,6 @@
 /* ============================================================
    FOCUS PHOTO COMPANY — VIDEO PRODUCTION & 3D TOURS STYLES
-   Dark editorial cinema aesthetic (#000000 + #CAFF1C + 1px rules)
+   Dark editorial cinema aesthetic (#000000 + #A4EA07 + 1px rules)
    ============================================================ */
 
 .video-page {
@@ -66,7 +66,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #CAFF1C;
+  color: #A4EA07;
   margin-bottom: 18px;
 }
 
@@ -75,7 +75,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%; /* pill */
-  background: #CAFF1C;
+  background: #A4EA07;
 }
 
 .vid-hero__title {
@@ -90,7 +90,7 @@
 }
 
 .vid-hero__title-accent {
-  color: #CAFF1C;
+  color: #A4EA07;
 }
 
 .vid-hero__lead {
@@ -117,9 +117,9 @@
   min-height: 54px;
   padding: 0 28px;
   border-radius: 999px; /* pill */
-  background: #CAFF1C;
+  background: #A4EA07;
   color: #000000;
-  border: 1px solid #CAFF1C;
+  border: 1px solid #A4EA07;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
@@ -239,7 +239,7 @@
 
 .vid-folder-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(202, 255, 28, 0.55);
+  border-color: rgba(164, 234, 7, 0.55);
 }
 
 .vid-folder-card__media {
@@ -288,9 +288,9 @@
 }
 
 .vid-badge--lime {
-  background: #CAFF1C;
+  background: #A4EA07;
   color: #000000;
-  border-color: #CAFF1C;
+  border-color: #A4EA07;
 }
 
 .vid-folder-card__body {
@@ -327,7 +327,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #CAFF1C;
+  color: #A4EA07;
 }
 
 /* ── SUBPAGE HEADER ── */
@@ -350,7 +350,7 @@
 }
 
 .vid-back-link:hover {
-  color: #CAFF1C;
+  color: #A4EA07;
 }
 
 .vid-subhero__title {
@@ -397,7 +397,7 @@
 }
 
 .vid-item-card:hover {
-  border-color: rgba(202, 255, 28, 0.48);
+  border-color: rgba(164, 234, 7, 0.48);
   transform: translateY(-3px);
 }
 
@@ -435,7 +435,7 @@
   width: 58px;
   height: 58px;
   border-radius: 50%; /* pill */
-  background: #CAFF1C;
+  background: #A4EA07;
   color: #000000;
   display: flex;
   align-items: center;
@@ -490,7 +490,7 @@
 }
 
 .vid-item-card__action {
-  color: #CAFF1C;
+  color: #A4EA07;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -544,7 +544,7 @@
   gap: 8px;
   padding: 10px 18px;
   border-radius: 999px; /* pill */
-  background: #CAFF1C;
+  background: #A4EA07;
   color: #000000;
   font-size: 12px;
   font-weight: 800;
@@ -592,9 +592,9 @@
 }
 
 .tour-fs-close:hover {
-  background: #CAFF1C;
+  background: #A4EA07;
   color: #000000;
-  border-color: #CAFF1C;
+  border-color: #A4EA07;
 }
 
 .tour-card__viewport.is-fullscreen .tour-fs-close {
@@ -738,9 +738,9 @@
 }
 
 .vid-modal__close:hover {
-  background: #CAFF1C;
+  background: #A4EA07;
   color: #000000;
-  border-color: #CAFF1C;
+  border-color: #A4EA07;
 }
 
 .vid-modal__player {
@@ -762,7 +762,7 @@
 }
 
 .vid-modal__foot a {
-  color: #CAFF1C;
+  color: #A4EA07;
   text-decoration: none;
   font-weight: 700;
 }

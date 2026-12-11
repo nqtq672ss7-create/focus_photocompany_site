@@ -20,9 +20,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(8, 9, 11, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(8, 9, 11, 0.96);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 18px 0;
 }
@@ -58,13 +56,13 @@
   border-radius: 100px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
-  transition: all 0.2s;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 
 .legal-header__back:hover {
-  color: var(--lime, #CAFF1C);
-  border-color: var(--lime, #CAFF1C);
-  background: rgba(202, 255, 28, 0.06);
+  color: var(--lime, #A4EA07);
+  border-color: var(--lime, #A4EA07);
+  background: rgba(164, 234, 7, 0.06);
   transform: translateX(-3px);
 }
 
@@ -81,9 +79,9 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lime, #CAFF1C);
-  background: rgba(202, 255, 28, 0.08);
-  border: 1px solid rgba(202, 255, 28, 0.25);
+  color: var(--lime, #A4EA07);
+  background: rgba(164, 234, 7, 0.08);
+  border: 1px solid rgba(164, 234, 7, 0.25);
   padding: 5px 12px;
   border-radius: 100px;
   margin-bottom: 16px;
@@ -138,7 +136,7 @@
 }
 
 .legal-link {
-  color: var(--lime, #CAFF1C);
+  color: var(--lime, #A4EA07);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: opacity 0.2s;
@@ -151,7 +149,7 @@
 .legal-requisites-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 24px 28px;
   margin-top: 18px;
 }
@@ -175,7 +173,7 @@
 .cookie-type-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
+  border-radius: 12px;
   padding: 22px;
 }
 
@@ -227,5 +225,5 @@
 }
 
 .legal-footer__links a:hover {
-  color: var(--lime, #CAFF1C);
+  color: var(--lime, #A4EA07);
 }

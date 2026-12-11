@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════
    PROJECTS SHOWCASE & CASE STUDY PAGES (FOCUS)
-   Matches main site design tokens: #000000, #CAFF1C, #F4F1E9
+   Matches main site design tokens: #000000, #A4EA07, #F4F1E9
    ══════════════════════════════════════════════════════════ */
 
 .projects-page {
@@ -35,7 +35,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lime, #CAFF1C);
+  color: var(--lime, #A4EA07);
 }
 
 .projects-eyebrow::before {
@@ -43,7 +43,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%; /* pill */
-  background: var(--lime, #CAFF1C);
+  background: var(--lime, #A4EA07);
 }
 
 .projects-title {
@@ -56,7 +56,7 @@
 }
 
 .projects-title__accent {
-  color: var(--lime, #CAFF1C);
+  color: var(--lime, #A4EA07);
 }
 
 .projects-lead {
@@ -92,13 +92,13 @@
 }
 
 .projects-filter-btn:hover {
-  border-color: rgba(202, 255, 28, 0.45);
+  border-color: rgba(164, 234, 7, 0.45);
   color: #FFFFFF;
 }
 
 .projects-filter-btn.is-active {
-  background: var(--lime, #CAFF1C);
-  border-color: var(--lime, #CAFF1C);
+  background: var(--lime, #A4EA07);
+  border-color: var(--lime, #A4EA07);
   color: #000000;
 }
 
@@ -128,7 +128,7 @@
 
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(202, 255, 28, 0.5);
+  border-color: rgba(164, 234, 7, 0.5);
   box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.7);
 }
 
@@ -190,8 +190,8 @@
   padding: 5px 10px;
   border-radius: 999px; /* pill */
   background: rgba(0, 0, 0, 0.78);
-  border: 1px solid rgba(202, 255, 28, 0.38);
-  color: var(--lime, #CAFF1C);
+  border: 1px solid rgba(164, 234, 7, 0.38);
+  color: var(--lime, #A4EA07);
 }
 
 .project-card__body {
@@ -242,8 +242,8 @@
 }
 
 .project-card:hover .project-card__cta {
-  background: var(--lime, #CAFF1C);
-  border-color: var(--lime, #CAFF1C);
+  background: var(--lime, #A4EA07);
+  border-color: var(--lime, #A4EA07);
   color: #000000;
 }
 
@@ -253,7 +253,7 @@
   padding: clamp(26px, 4vw, 42px);
   border-radius: 14px;
   background: #0A0A0A;
-  border: 1px solid rgba(202, 255, 28, 0.25);
+  border: 1px solid rgba(164, 234, 7, 0.25);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -280,7 +280,7 @@
   gap: 10px;
   padding: 14px 24px;
   border-radius: 999px; /* pill */
-  background: var(--lime, #CAFF1C);
+  background: var(--lime, #A4EA07);
   color: #000000;
   font-size: 12px;
   font-weight: 800;
@@ -292,7 +292,7 @@
 
 .projects-cta-banner__btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(202, 255, 28, 0.25);
+  box-shadow: 0 12px 26px rgba(164, 234, 7, 0.25);
 }
 
 /* ── Individual Project Case Page ──────────────────────── */
@@ -350,8 +350,8 @@
 }
 
 .case-back-link:hover {
-  border-color: var(--lime, #CAFF1C);
-  color: var(--lime, #CAFF1C);
+  border-color: var(--lime, #A4EA07);
+  color: var(--lime, #A4EA07);
 }
 
 .case-hero__meta {
@@ -369,7 +369,7 @@
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 999px; /* pill */
-  background: var(--lime, #CAFF1C);
+  background: var(--lime, #A4EA07);
   color: #000000;
 }
 
@@ -431,7 +431,7 @@
 }
 
 .case-photo-item:hover {
-  border-color: rgba(202, 255, 28, 0.48);
+  border-color: rgba(164, 234, 7, 0.48);
   transform: translateY(-2px);
 }
 
@@ -493,7 +493,7 @@
 }
 
 .case-next-card:hover {
-  border-color: rgba(202, 255, 28, 0.45);
+  border-color: rgba(164, 234, 7, 0.45);
   transform: translateY(-2px);
 }
 
@@ -513,7 +513,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--lime, #CAFF1C);
+  color: var(--lime, #A4EA07);
   display: block;
   margin-bottom: 4px;
 }
@@ -567,8 +567,8 @@
 
 .case-lightbox__close:hover,
 .case-lightbox__nav:hover {
-  border-color: var(--lime, #CAFF1C);
-  background: var(--lime, #CAFF1C);
+  border-color: var(--lime, #A4EA07);
+  background: var(--lime, #A4EA07);
   color: #000000;
 }
 
