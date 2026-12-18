@@ -515,5 +515,34 @@ class SiteIntegrityTest(unittest.TestCase):
         self.assertEqual(fast_res['statusCode'], 200)
         self.assertTrue(json.loads(fast_res['body']).get('filtered'))
 
+        # 9. Regression: exact spam template from MAX chat must be silently filtered
+        spam_res = mod.handler(
+            {
+                'httpMethod': 'POST',
+                'headers': {'Origin': 'https://focus-photocompany.ru'},
+                'body': json.dumps({
+                    'name': 'Дарина',
+                    'contact': '+79161271873',
+                    'service': 'interiors',
+                    'message': 'Здравствуйте, если не отвечаю на звонок напишите в макс или ватсап +79161271873',
+                    '_form_elapsed_ms': 12000,
+                }),
+            },
+            None,
+        )
+        self.assertEqual(spam_res['statusCode'], 200)
+        self.assertTrue(json.loads(spam_res['body']).get('filtered'))
+
+        # Real client lead must pass spam classifier cleanly
+        self.assertEqual(
+            mod._classify_spam('+79181234567', 'Нужна интерьерная съёмка 25 номеров в Анапе'),
+            'ok',
+        )
+        self.assertEqual(
+            mod._classify_spam('+79181234567', 'Если не отвечаю, напишите в ватсап'),
+            'warn',
+        )
+        self.assertIn('isKnownSpamTemplate', idx)
+
 if __name__ == '__main__':
     unittest.main()

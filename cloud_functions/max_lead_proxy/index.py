@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -18,6 +19,58 @@ SMARTCAPTCHA_VALIDATE_URL = "https://smartcaptcha.yandexcloud.net/validate"
 _RATE_BUCKETS: dict[str, list[float]] = {}
 _RATE_WINDOW_SEC = 120.0
 _RATE_MAX_REQS = 4
+
+# Warm-container recent contact deduplication: {contact_key: last_ts}
+_RECENT_CONTACTS: dict[str, float] = {}
+_DEDUP_WINDOW_SEC = 600.0
+
+_SPAM_UNAVAILABLE_RE = re.compile(
+    r"(?:не\s*(?:отвеча[юе]|возьм[у]|дозвон\w*|смогу\s*ответить)|буду\s*недоступ\w*)",
+    re.IGNORECASE,
+)
+_SPAM_WRITE_RE = re.compile(r"(?:напиш\w*|пиш\w*|свяж\w*)", re.IGNORECASE)
+_SPAM_MESSENGER_RE = re.compile(
+    r"(?:макс|(?<![a-z])max(?![a-z])|ватс\w*|вотс\w*|ватц\w*|whatsapp|телеграм\w*|telegram|(?<![a-zа-я])тг(?![a-zа-я]))",
+    re.IGNORECASE,
+)
+
+
+def _digits_tail10(value: str) -> str:
+    digits = re.sub(r"\D+", "", value or "")
+    return digits[-10:] if len(digits) >= 10 else ""
+
+
+def _classify_spam(contact: str, message: str) -> str:
+    """Return 'drop', 'warn', or 'ok' based on verified spam-bot templates."""
+    msg = (message or "").strip()
+    if not msg:
+        return "ok"
+    has_unavail = bool(_SPAM_UNAVAILABLE_RE.search(msg))
+    has_write = bool(_SPAM_WRITE_RE.search(msg))
+    has_msg = bool(_SPAM_MESSENGER_RE.search(msg))
+    if not (has_unavail and has_write and has_msg):
+        return "ok"
+    contact_tail = _digits_tail10(contact)
+    msg_digits = re.sub(r"\D+", "", msg)
+    if contact_tail and contact_tail in msg_digits:
+        return "drop"
+    return "warn"
+
+
+def _is_duplicate_contact(contact: str) -> bool:
+    key = _digits_tail10(contact) or (contact or "").strip().lower()
+    if not key:
+        return False
+    now = time.time()
+    # Prune stale entries to keep memory bounded
+    stale = [k for k, ts in _RECENT_CONTACTS.items() if now - ts >= _DEDUP_WINDOW_SEC]
+    for k in stale:
+        _RECENT_CONTACTS.pop(k, None)
+    last_ts = _RECENT_CONTACTS.get(key)
+    if last_ts is not None and (now - last_ts) < _DEDUP_WINDOW_SEC:
+        return True
+    _RECENT_CONTACTS[key] = now
+    return False
 
 
 def _is_rate_limited(key: str) -> bool:
@@ -173,21 +226,23 @@ def handler(event, context):
             "body": json.dumps({"ok": False, "error": "Missing contact"}),
         }
 
-    # 1. Server-side honeypot & instant-bot timing trap (silent drop)
+    # 1. Server-side honeypot, instant-bot timing trap, and known spam template filter (silent drop)
     hp = str(data.get("_hp_company_sec") or "").strip()
     elapsed_ms = data.get("_form_elapsed_ms")
     try:
-        too_fast = elapsed_ms is not None and int(elapsed_ms) < 2000
+        too_fast = elapsed_ms is not None and int(elapsed_ms) < 3500
     except (TypeError, ValueError):
         too_fast = False
-    if hp or too_fast:
+    raw_message = str(data.get("message") or "").strip()
+    spam_verdict = _classify_spam(contact, raw_message)
+    if hp or too_fast or spam_verdict == "drop":
         return {
             "statusCode": 200,
             "headers": cors,
             "body": json.dumps({"ok": True, "filtered": True}),
         }
 
-    # 2. Extract client IP & enforce rate limit
+    # 2. Extract client IP, enforce rate limit & 10-min duplicate contact guard
     raw_xff = headers.get("X-Forwarded-For") or headers.get("x-forwarded-for") or ""
     client_ip = raw_xff.split(",")[0].strip() or headers.get("X-Real-Ip") or headers.get("x-real-ip") or ""
     if _is_rate_limited(client_ip or contact):
@@ -195,6 +250,12 @@ def handler(event, context):
             "statusCode": 429,
             "headers": cors,
             "body": json.dumps({"ok": False, "error": "Too many requests"}),
+        }
+    if _is_duplicate_contact(contact):
+        return {
+            "statusCode": 200,
+            "headers": cors,
+            "body": json.dumps({"ok": True, "filtered": True, "duplicate": True}),
         }
 
     # 3. Verify Yandex SmartCaptcha if SMARTCAPTCHA_SERVER_KEY is configured
@@ -222,6 +283,8 @@ def handler(event, context):
         data["message"] = str(data.get("message")).strip()[:1500]
 
     text = _format_lead(data)
+    if spam_verdict == "warn":
+        text = "⚠️ ВНИМАНИЕ: шаблон похож на бота, проверьте перед звонком\n\n" + text
     chat_ids = [c.strip() for c in raw_chat_ids.split(",") if c.strip()]
     results = []
     any_ok = False

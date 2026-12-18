@@ -3092,12 +3092,31 @@
         });
       },
 
+      isKnownSpamTemplate(leadData) {
+        const msg = String(leadData.message || '').trim();
+        if (!msg) return false;
+        const hasUnavail = /(?:не\s*(?:отвеча[юе]|возьм[у]|дозвон\S*|смогу\s*ответить)|буду\s*недоступ\S*)/i.test(msg);
+        const hasWrite = /(?:напиш\S*|пиш\S*|свяж\S*)/i.test(msg);
+        const hasMsg = /(?:макс|\bmax\b|ватс\S*|вотс\S*|ватц\S*|whatsapp|телеграм\S*|telegram|\bтг\b)/i.test(msg);
+        if (!(hasUnavail && hasWrite && hasMsg)) return false;
+        const contactDigits = String(leadData.contact || '').replace(/\D+/g, '');
+        const tail10 = contactDigits.length >= 10 ? contactDigits.slice(-10) : '';
+        const msgDigits = msg.replace(/\D+/g, '');
+        return Boolean(tail10 && msgDigits.includes(tail10));
+      },
+
       // Master Dispatcher
       async dispatch(leadData) {
+        const elapsedMs = Math.max(0, Date.now() - this.pageLoadedAt);
+        const isSpam = Boolean(leadData._hp_company_sec) || elapsedMs < 3500 || this.isKnownSpamTemplate(leadData);
+        if (isSpam) {
+          this.showHandoffModal(leadData, true);
+          return { ok: true, filtered: true };
+        }
         this.saveLocal(leadData);
         const enriched = {
           ...leadData,
-          _form_elapsed_ms: Math.max(0, Date.now() - this.pageLoadedAt)
+          _form_elapsed_ms: elapsedMs
         };
         const smartToken = await this.getSmartCaptchaToken();
         if (smartToken) {
